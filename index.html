@@ -494,20 +494,22 @@
         </div>
       </div>
 
-      <!-- 1.3 Reward Shaping & Sim2Sim Details -->
+      <!-- 1.3 Three RL Policies & Sim2Sim Details -->
       <div class="grid-12-8" style="margin-bottom: 18px;">
         <div class="card-white">
-          <h3>全姿态自主起身：Reward Shaping 与域随机化</h3>
-          <div class="card left-amber" style="padding: 10px 14px; margin-bottom: 12px; font-size: 13px; color: var(--ink-secondary);">
-            <strong>核心坑点：</strong>Microduck 头部占整机质量 <strong>25.6%</strong>。±180° 倒地训练时，普通站立高度奖励会学出<strong>“头部顶地三脚架”</strong>作弊——用头撑地骗高度分，不真正抬头。
+          <h3>三套 RL 策略设计（行走 / 跳跃 / 全姿态起身）</h3>
+          <div class="card left-blue" style="padding: 10px 14px; margin-bottom: 10px; font-size: 13px; color: var(--ink-secondary);">
+            <strong>1. 双足行走（<code>RL_WALK</code> · 0.5s 周期）：</strong>非对称 Actor-Critic（53 维带噪观测 + 无噪特权 Critic），基于步态相位时钟、单腿交替支撑与速度跟踪奖励，实现 50 Hz 闭环行走与抗推搡平衡。
           </div>
-          <ul class="clean">
-            <li><strong>头部接触惩罚</strong>：接入头部接触传感器，触地直接扣分，切断顶地捷径。</li>
-            <li><strong>连续抬头高度引导</strong>：增加头部离地高度连续势场，翻身初期即有明确梯度。</li>
-            <li><strong>门控复合站立奖励</strong>：去掉严苛连乘，先满足直立门控再叠加高度与站姿收拢奖励。</li>
-            <li><strong>75% 软限位平方势垒</strong>：关节超 75% 行程按平方递增扣分，保护硬限位。</li>
-            <li><strong>动力学域随机化</strong>：质量 ±10%、舵机刚度/阻尼 ±15%、地面摩擦随机化。</li>
-          </ul>
+          <div class="card left-indigo" style="padding: 10px 14px; margin-bottom: 10px; font-size: 13px; color: var(--ink-secondary);">
+            <strong>2. 双足跳跃（<code>RL_HOP</code> · 0.8s 周期）：</strong>起跳半拍双脚离地 + 腾空高度/向上速度引导，加入<strong>左右腿镜像对称惩罚</strong>、<strong>头部 ±14° 死区稳态约束</strong>与<strong>机身倾斜死区约束</strong>，防止甩头借力与单腿偏斜。
+          </div>
+          <div class="card left-amber" style="padding: 10px 14px; margin-bottom: 10px; font-size: 13px; color: var(--ink-secondary);">
+            <strong>3. 全姿态自主起身（<code>RL_RECOVERY</code> · ±180° 倒地）：</strong>针对头部占重 <strong>25.6%</strong> 诱发的“头顶地三脚架”作弊，引入<strong>头部接触惩罚</strong>、<strong>连续抬头高度引导</strong>、<strong>门控复合站立奖励</strong>及 <strong>75% 软限位平方势垒</strong>。
+          </div>
+          <div style="font-size: 12.5px; color: var(--muted);">
+            <strong>统一域随机化：</strong>三套策略均在质量（±10%）、舵机刚度/阻尼（±15%）与地面摩擦随机化下训练，保障零样本 Sim2Sim 迁移。
+          </div>
         </div>
 
         <div class="card-white">

@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>常致玮 · 项目作品集</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #0f4c81;
+      --primary-light: #e0f2fe;
+      --accent: #0ea5e9;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --rose: #e11d48;
+      --indigo: #4f46e5;
+      --indigo-light: #e0e7ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+      --radius: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      z-index: 100;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .brand-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .topbar-controls { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn.active, .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .progress-track {
+      position: fixed; top: 52px; left: 0; right: 0; height: 3px;
+      background: var(--border); z-index: 99;
+    }
+    .progress-fill {
+      height: 100%; width: 16.6%;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    /* Deck */
+    .deck {
+      padding: 70px 0 42px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .slide {
+      width: min(1240px, 95vw);
+      min-height: 670px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      padding: 32px 40px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    body.mode-slide { overflow: hidden; }
+    body.mode-slide .deck { height: 100vh; padding: 64px 0 14px; justify-content: center; gap: 0; }
+    body.mode-slide .slide { display: none; height: calc(100vh - 80px); min-height: 0; overflow-y: auto; }
+    body.mode-slide .slide.active { display: flex; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow.indigo { color: var(--indigo); }
+    h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+    h2 { font-size: 23px; font-weight: 800; letter-spacing: -0.015em; }
+    h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 10px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Layout Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-12-8 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+    .grid-8-12 { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+    }
+    .card-white {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .left-blue { border-left: 4px solid var(--primary); }
+    .left-green { border-left: 4px solid var(--emerald); }
+    .left-indigo { border-left: 4px solid var(--indigo); }
+    .left-amber { border-left: 4px solid var(--amber); }
+
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-family: var(--font-mono); font-size: 28px; font-weight: 800; color: var(--primary); margin: 4px 0; }
+    .kpi-value.emerald { color: var(--emerald); }
+    .kpi-value.indigo { color: var(--indigo); }
+    .kpi-sub { font-size: 12px; color: var(--ink-secondary); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag {
+      font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+      background: #f1f5f9; color: var(--ink-secondary); border: 1px solid var(--border);
+    }
+    .tag.blue { background: var(--primary-light); color: var(--primary); border-color: #bae6fd; }
+    .tag.green { background: var(--emerald-light); color: var(--emerald); border-color: #a7f3d0; }
+    .tag.indigo { background: var(--indigo-light); color: var(--indigo); border-color: #c7d2fe; }
+
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    ul.clean li {
+      position: relative; padding-left: 14px; font-size: 13.5px; color: var(--ink-secondary);
+    }
+    ul.clean li::before {
+      content: ""; position: absolute; left: 0; top: 8px;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--primary);
+    }
+    ul.clean li strong { color: var(--ink); }
+
+    /* Media */
+    .media-box {
+      background: #0b1220;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      cursor: zoom-in;
+    }
+    .media-box img, .media-box video {
+      width: 100%;
+      height: 265px;
+      object-fit: cover;
+      display: block;
+    }
+    .media-caption {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 8px 12px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .media-caption .badge { font-family: var(--font-mono); font-size: 11px; color: #38bdf8; }
+
+    .code-card {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+    .c-kw { color: #38bdf8; }
+    .c-cm { color: #64748b; }
+    .c-val { color: #34d399; }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.data-table th, table.data-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    table.data-table th { font-size: 11.5px; font-weight: 700; color: var(--muted); background: #f8fafc; }
+    table.data-table td.mono { font-family: var(--font-mono); font-weight: 600; }
+
+    .tab-group { display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 8px; gap: 3px; }
+    .tab-btn {
+      border: none; background: transparent; padding: 4px 10px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; color: var(--ink-secondary); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--surface); color: var(--primary); }
+
+    /* Drawer & Lightbox */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      z-index: 200; display: none; align-items: center; justify-content: center;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer { background: var(--surface); width: min(680px, 92vw); border-radius: 14px; padding: 22px; }
+    .drawer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .drawer-item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+      cursor: pointer; text-align: left; background: var(--surface-alt);
+    }
+    .drawer-item:hover, .drawer-item.current { border-color: var(--primary); background: #f0f9ff; }
+    .drawer-item .num { font-family: var(--font-mono); font-size: 11px; color: var(--primary); font-weight: 700; }
+    .drawer-item .title { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92);
+      z-index: 300; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-content img, .lightbox-content video { max-width: 90vw; max-height: 78vh; border-radius: 10px; }
+    .lightbox-caption { color: #e2e8f0; margin-top: 10px; font-size: 13.5px; }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 24px; background: rgba(255,255,255,0.16);
+      color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer;
+    }
+
+    @page { size: A4 landscape; margin: 8mm; }
+    @media print {
+      body, body.mode-slide { background: #fff !important; overflow: visible !important; }
+      .topbar, .progress-track, .drawer-backdrop, .lightbox, .no-print { display: none !important; }
+      .deck { padding: 0 !important; gap: 0 !important; display: block !important; }
+      .slide, body.mode-slide .slide {
+        display: flex !important; width: 100% !important; height: 190mm !important; min-height: 0 !important;
+        box-shadow: none !important; border: 1px solid #cbd5e1 !important; border-radius: 8px !important;
+        page-break-after: always; break-after: page; padding: 20px 26px 16px !important;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .grid-4, .grid-12-8, .grid-8-12 { grid-template-columns: 1fr; }
+      .slide { padding: 20px; }
+    }
+  </style>
+</head>
+<body class="mode-slide">
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-dot"></span>
+      <span>常致玮 · 项目作品集</span>
+    </div>
+    <div class="topbar-controls">
+      <button class="btn" id="btn-toc">目录 (G)</button>
+      <button class="btn active" id="btn-mode-slide">演示模式</button>
+      <button class="btn" id="btn-mode-scroll">浏览模式</button>
+      <span class="slide-counter" id="slide-counter">1 / 6</span>
+      <button class="btn" id="btn-prev">←</button>
+      <button class="btn" id="btn-next">→</button>
+      <button class="btn btn-primary" id="btn-print">导出 PDF</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <main class="deck">
+
+    <!-- ==================== SLIDE 1: OVERVIEW ==================== -->
+    <section class="slide active" data-title="项目总览">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1px solid var(--border); padding-bottom:18px;">
+          <div>
+            <div class="eyebrow">PORTFOLIO · 强化学习运控 &amp; 机械臂操作</div>
+            <h1>常致玮 · 项目作品集</h1>
+            <div style="font-size:14px; color:var(--ink-secondary); margin-top:6px;">
+              北京理工大学（985）智能制造硕士 &nbsp;·&nbsp; 应聘：运控 / 仿真算法实习生
+            </div>
+          </div>
+          <div style="text-align:right; font-family:var(--font-mono); font-size:12.5px; color:var(--muted);">
+            <div>185-3057-8423</div>
+            <div>changzhiweizz@163.com</div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top: 24px;">
+          <div class="kpi-card">
+            <div class="kpi-label">C++17 50Hz 控制环均值</div>
+            <div class="kpi-value">23.1 µs</div>
+            <div class="kpi-sub">P99 36.9 µs（占周期 0.18%）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">全姿态倒地 Sim2Sim 起身</div>
+            <div class="kpi-value emerald">4 / 4</div>
+            <div class="kpi-sub">前趴 / 后仰 / 左右侧翻 5s 内直立</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Franka 模仿学习成功率</div>
+            <div class="kpi-value indigo">91%</div>
+            <div class="kpi-sub">BC-RNN-GMM（100 组随机场景）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">离线到在线 RL 微调</div>
+            <div class="kpi-value">69%→84%</div>
+            <div class="kpi-sub">PPO 稳步 80% / RLPD-SAC 峰值 84%</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 24px;">
+          <div class="card-white left-blue">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="margin:0; font-size:16px;">项目一：Microduck 双足机器人 RL 运控与自主起身</h3>
+              <span class="tag blue">2026.11 – 至今</span>
+            </div>
+            <ul class="clean" style="margin-top: 12px;">
+              <li>在 <strong>Isaac Lab (2,048 并行环境)</strong> 用 PPO 训练行走、跳跃、全姿态自主起身三套策略。</li>
+              <li>导出纯矩阵权重，用 <strong>C++17 + Eigen3</strong> 封装状态机，接入 <strong>ROS 2 + MuJoCo (500Hz)</strong> 闭环。</li>
+              <li>完成跨引擎关节树序对齐、倒地热切起身与 8 方向踹翻量化评测。</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Isaac Lab</span><span class="tag">MuJoCo</span><span class="tag">RSL-RL / PPO</span><span class="tag">C++17 / Eigen3</span><span class="tag">ROS 2</span>
+            </div>
+          </div>
+
+          <div class="card-white left-indigo">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="margin:0; font-size:16px;">项目二：Franka Panda 模仿学习与在线 RL 微调</h3>
+              <span class="tag indigo">2026.10 – 2026.11</span>
+            </div>
+            <ul class="clean" style="margin-top: 12px;">
+              <li>基于 <strong>robomimic Can (PH)</strong> 复现 BC-GMM (90%)、BC-RNN-GMM (91%) 及双视角视觉闭环。</li>
+              <li>排查原生 SAC+BC 微调退化问题，重构为 <strong>5-Critic RLPD-SAC</strong>。</li>
+              <li>在同基线、同稀疏奖励、同 15k 步预算下与 <strong>PPO</strong> 进行 100 组未见场景对比评测。</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">MuJoCo / robosuite</span><span class="tag">BC-RNN-GMM</span><span class="tag">ResNet18</span><span class="tag">RLPD-SAC</span><span class="tag">PPO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>快捷键：← / → 翻页 · G 目录 · 点击动图/视频可放大</span>
+        <span>01 / 06</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: PROJECT 1 ARCH & DEMOS ==================== -->
+    <section class="slide" data-title="项目一：Microduck 架构与仿真演示">
+      <div>
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">PROJECT 01 · MICRODUCK (14-DoF)</div>
+            <h2>系统架构与 MuJoCo 零样本 Sim2Sim 演示</h2>
+          </div>
+          <span class="tag green">PyTorch vs C++ Eigen 对齐误差 1.55e-6</span>
+        </div>
+
+        <!-- Compact 3-Stage Architecture -->
+        <div class="card-white" style="padding: 12px 16px; margin-bottom: 16px;">
+          <svg viewBox="0 0 1120 118" width="100%" height="108" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+              </marker>
+            </defs>
+            <rect x="6" y="10" width="310" height="98" rx="10" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.5"/>
+            <text x="20" y="34" font-size="13" font-weight="800" fill="#0f4c81">1. Isaac Lab 训练 (PhysX GPU)</text>
+            <text x="20" y="56" font-size="11.5" fill="#334155">2,048 并行环境 · RSL-RL PPO</text>
+            <text x="20" y="76" font-size="11.5" fill="#334155">统一 53 维观测 · Walk / Hop / Standup</text>
+            <text x="20" y="94" font-size="11" fill="#059669" font-weight="700">非对称 Actor-Critic + 质量/刚度/摩擦随机化</text>
+
+            <line x1="316" y1="59" x2="378" y2="59" stroke="#0f4c81" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="347" y="48" font-size="10.5" font-weight="700" fill="#0f4c81" text-anchor="middle">纯矩阵</text>
+            <text x="347" y="75" font-size="10" fill="#64748b" text-anchor="middle">.json 权重</text>
+
+            <rect x="382" y="10" width="320" height="98" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+            <text x="396" y="34" font-size="13" font-weight="800" fill="#065f46">2. C++17 核心运控库 (Eigen3)</text>
+            <text x="396" y="56" font-size="11.5" fill="#334155">[256, 128] MLP 推理 2.4 µs · 零框架依赖</text>
+            <text x="396" y="76" font-size="11.5" fill="#334155">BFS ↔ DFS 14 关节重排 + GTest 单测</text>
+            <text x="396" y="94" font-size="11" fill="#059669" font-weight="700">WALK ⇄ HOP ⇄ RECOVERY 状态机热切</text>
+
+            <line x1="702" y1="59" x2="762" y2="59" stroke="#0f4c81" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="732" y="48" font-size="10.5" font-weight="700" fill="#0f4c81" text-anchor="middle">ROS 2</text>
+            <text x="732" y="75" font-size="10" fill="#64748b" text-anchor="middle">msg / srv</text>
+
+            <rect x="766" y="10" width="346" height="98" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+            <text x="780" y="34" font-size="13" font-weight="800" fill="#3730a3">3. ROS 2 三节点闭环 + MuJoCo</text>
+            <text x="780" y="56" font-size="11.5" fill="#334155">autod_node (C++, 10Hz 航点规划)</text>
+            <text x="780" y="76" font-size="11.5" fill="#334155">robotd_node (C++, 50Hz 主控 ~23.1 µs)</text>
+            <text x="780" y="94" font-size="11.5" fill="#334155">sim_node (Python + MuJoCo, 500Hz 仿真)</text>
+          </svg>
+        </div>
+
+        <!-- 3 Large Demos -->
+        <div class="grid-3">
+          <div class="media-box">
+            <img id="walk-demo-img" src="media/microduck_walk_straight.gif" alt="Microduck Straight Walk" onclick="openWalkLightbox()" />
+            <div class="media-caption">
+              <span id="walk-demo-label"><strong>直线闭环行走</strong> · 5s 前进 0.97m</span>
+              <span style="display:flex; gap:4px;" class="no-print">
+                <button class="tab-btn active" id="btn-walk-straight" style="padding:2px 6px; font-size:10.5px; color:#0f172a; background:#e0f2fe;" onclick="switchWalkDemo('straight', event)">直线</button>
+                <button class="tab-btn" id="btn-walk-free" style="padding:2px 6px; font-size:10.5px; color:#cbd5e1;" onclick="switchWalkDemo('free', event)">自由</button>
+              </span>
+            </div>
+          </div>
+
+          <div class="media-box" onclick="openLightbox('img', 'media/microduck_hop.gif', '双足周期跳跃 Sim2Sim 演示（0.8s 周期 · 腾空高度 z=0.176m）')">
+            <img src="media/microduck_hop.gif" alt="Microduck Hop" />
+            <div class="media-caption">
+              <span><strong>双足周期跳跃</strong> · 腾空 z=0.176m</span>
+              <span class="badge">放大 ↗</span>
+            </div>
+          </div>
+
+          <div class="media-box" onclick="openLightbox('img', 'media/microduck_recovery.gif', '踹翻自主起身演示：行走 → 踹翻 → 0.96s 自动爬起 → 切回行走')">
+            <img src="media/microduck_recovery.gif" alt="Microduck Recovery" />
+            <div class="media-caption">
+              <span><strong>踹翻自主起身</strong> · 0.96s 爬起切回</span>
+              <span class="badge">放大 ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Project 01 · Microduck 双足机器人 RL 运控与自主起身</span>
+        <span>02 / 06</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: PROJECT 1 REWARD & SIM2SIM ==================== -->
+    <section class="slide" data-title="项目一：起身 Reward 与 Sim2Sim 对齐">
+      <div>
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">PROJECT 01 · ALGORITHM</div>
+            <h2>全姿态自主起身 Reward 设计与跨引擎 Sim2Sim 对齐</h2>
+          </div>
+        </div>
+
+        <div class="grid-12-8">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card left-amber">
+              <h3>遇到的问题</h3>
+              <p style="font-size:13.5px; color:var(--ink-secondary);">
+                Microduck 头部占总重 <strong>25.6%</strong>。±180° 随机倒地训练时，普通高度奖励会诱发<strong>“头部顶地三脚架”</strong>作弊——用头撑地拿高度分，不真正抬头直立。
+              </p>
+            </div>
+
+            <div class="card-white">
+              <h3>Reward Shaping 与域随机化</h3>
+              <ul class="clean">
+                <li><strong>头部接触惩罚</strong>：接入头部接触传感器，触地直接扣分，堵死顶地捷径。</li>
+                <li><strong>连续抬头高度引导</strong>：增加头部离地高度连续奖励，给翻身初期提供明确梯度。</li>
+                <li><strong>门控复合站立奖励</strong>：去掉严苛连乘，直立达标后再叠加机身高度与站姿收拢奖励。</li>
+                <li><strong>75% 软限位势垒</strong>：关节超 75% 行程按平方递增惩罚，避免猛撞硬限位。</li>
+                <li><strong>域随机化</strong>：质量 ±10%、舵机刚度/阻尼 ±15%、地面摩擦随机化。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card-white left-blue">
+              <h3>跨引擎 Sim2Sim 对齐</h3>
+              <ul class="clean">
+                <li>排查 PhysX (BFS) 与 MuJoCo (DFS) 14 关节中 <strong>13 处顺序差异</strong>，统一映射表。</li>
+                <li>导出零依赖纯矩阵 JSON，与 PyTorch 推理误差 <strong><code>1.55e-6</code></strong>。</li>
+                <li>Actor 仅用 53 维带噪可观测量，Critic 使用无噪特权信息。</li>
+              </ul>
+            </div>
+
+            <div class="card-white left-green">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h3 style="margin:0;">MuJoCo 零样本 4 姿态起身测试</h3>
+                <span class="tag green">4 / 4 通过</span>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>初始姿态</th><th>结果</th><th>耗时</th><th>稳态 z</th><th>gz</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>前趴</td><td><span class="tag green">PASS</span></td><td class="mono">&lt; 5s</td><td class="mono">0.114 m</td><td class="mono">-1.00</td></tr>
+                  <tr><td>后仰 (180°)</td><td><span class="tag green">PASS</span></td><td class="mono">&lt; 5s</td><td class="mono">0.115 m</td><td class="mono">-1.00</td></tr>
+                  <tr><td>左侧翻</td><td><span class="tag green">PASS</span></td><td class="mono">&lt; 5s</td><td class="mono">0.114 m</td><td class="mono">-1.00</td></tr>
+                  <tr><td>右侧翻</td><td><span class="tag green">PASS</span></td><td class="mono">&lt; 5s</td><td class="mono">0.114 m</td><td class="mono">-1.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Project 01 · Reward Shaping &amp; Sim2Sim</span>
+        <span>03 / 06</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: PROJECT 1 ROS 2 & BENCHMARK ==================== -->
+    <section class="slide" data-title="项目一：ROS 2 / C++17 状态机与评测">
+      <div>
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">PROJECT 01 · ROS 2 &amp; C++17</div>
+            <h2>状态机热切换、自定义 ROS 2 接口与实测数据</h2>
+          </div>
+        </div>
+
+        <div class="grid-12-8" style="margin-bottom: 14px;">
+          <div class="card-white" style="padding: 12px 16px;">
+            <div style="font-size:13px; font-weight:700; margin-bottom:6px;">C++17 运控状态机（统一 53 维观测与 [256, 128] MLP）</div>
+            <svg viewBox="0 0 650 112" width="100%" height="106" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                </marker>
+                <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+                </marker>
+                <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+                </marker>
+              </defs>
+              <rect x="6" y="34" width="80" height="42" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+              <text x="46" y="59" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">IDLE</text>
+              <line x1="86" y1="55" x2="124" y2="55" stroke="#334155" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+              <rect x="128" y="34" width="104" height="42" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+              <text x="180" y="53" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f4c81">STANDUP</text>
+              <text x="180" y="67" font-size="9.5" text-anchor="middle" fill="#475569">五次多项式</text>
+              <line x1="232" y1="55" x2="274" y2="55" stroke="#334155" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+              <rect x="278" y="29" width="142" height="52" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+              <text x="349" y="51" font-size="12" font-weight="800" text-anchor="middle" fill="#065f46">RL_WALK / HOP</text>
+              <text x="349" y="67" font-size="10" text-anchor="middle" fill="#047857">50 Hz 行走 / 跳跃</text>
+
+              <rect x="498" y="29" width="144" height="52" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+              <text x="570" y="51" font-size="12" font-weight="800" text-anchor="middle" fill="#9f1239">RL_RECOVERY</text>
+              <text x="570" y="67" font-size="10" text-anchor="middle" fill="#be123c">放开 ±1.8 rad 裕量</text>
+
+              <path d="M 420 37 Q 459 8 498 37" fill="none" stroke="#e11d48" stroke-width="1.7" marker-end="url(#arr-red)"/>
+              <text x="459" y="16" font-size="10" font-weight="700" text-anchor="middle" fill="#e11d48">gz&gt;-0.5 或卡死</text>
+
+              <path d="M 498 73 Q 459 102 420 73" fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#arr-green)"/>
+              <text x="459" y="105" font-size="10" font-weight="700" text-anchor="middle" fill="#059669">直立且 MAE&lt;0.30 rad</text>
+            </svg>
+          </div>
+
+          <div class="code-card">
+            <div style="color:#94a3b8; font-size:11px; margin-bottom:4px;">// ROS 2 自定义接口包 microduck_msgs</div>
+            <div><span class="c-kw">ControllerStatus.msg</span> <span class="c-cm"># 50Hz 遥测</span></div>
+            <div>  mode | watchdog | <span class="c-val">step_cost_us</span> | mae | gz</div>
+            <div style="margin-top:6px;"><span class="c-kw">SetControlMode.srv</span> <span class="c-cm"># 切换 IDLE/WALK/HOP/RECOVERY</span></div>
+            <div><span class="c-kw">ApplyPush.srv</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-cm"># 指定方向与冲量踹翻测试</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card-white">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <h3 style="margin:0;">C++ 50Hz 控制环耗时（1,688 帧）</h3>
+              <span class="tag blue">预算 20,000 µs</span>
+            </div>
+            <div id="chart-latency"></div>
+            <p style="font-size:12px; color:var(--muted); margin-top:6px;">
+              均值 <strong>23.1 µs</strong>，P99 <strong>36.9 µs</strong>（占周期 0.184%），3 套 GTest 单元测试通过。
+            </p>
+          </div>
+
+          <div class="card-white">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <h3 style="margin:0;">8 方向踹翻恢复测试（0.65 m/s, 4.5 rad/s）</h3>
+              <span class="tag green">6/8 存活 · 平均 1.93s</span>
+            </div>
+            <div id="chart-push"></div>
+            <p style="font-size:12px; color:var(--muted); margin-top:6px;">
+              90°/270° 抗扰未倒；135°~315° 均在 1.36~2.92s 内爬起；0°/45° 正前冲量卡滞失败。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Project 01 · 数据来源：scripts/run_benchmark.py</span>
+        <span>04 / 06</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: PROJECT 2 IMITATION LEARNING ==================== -->
+    <section class="slide" data-title="项目二：Franka 模仿学习与视觉闭环">
+      <div>
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow indigo">PROJECT 02 · FRANKA PANDA (PickPlaceCan)</div>
+            <h2>多模态模仿学习（BC-GMM / BC-RNN-GMM）与双视角视觉闭环</h2>
+          </div>
+          <span class="tag green">100 随机场景 91%</span>
+        </div>
+
+        <div class="card-white" style="padding: 12px 16px; margin-bottom: 16px;">
+          <svg viewBox="0 0 1120 96" width="100%" height="88" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="10" width="240" height="76" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+            <text x="20" y="34" font-size="12.5" font-weight="800" fill="#3730a3">1. 数据集与双视角重渲染</text>
+            <text x="20" y="54" font-size="11" fill="#334155">robomimic Can (PH) 200 条演示</text>
+            <text x="20" y="72" font-size="11" fill="#334155">状态回放重渲染双视角 RGB</text>
+
+            <line x1="246" y1="48" x2="296" y2="48" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+            <rect x="300" y="10" width="260" height="76" rx="10" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.5"/>
+            <text x="314" y="34" font-size="12.5" font-weight="800" fill="#0f4c81">2. 视觉编码与时序建模</text>
+            <text x="314" y="54" font-size="11" fill="#334155">ResNet18 + SpatialSoftmax</text>
+            <text x="314" y="72" font-size="11" fill="#334155">RNN (LSTM) 捕获任务阶段</text>
+
+            <line x1="560" y1="48" x2="610" y2="48" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+            <rect x="614" y="10" width="235" height="76" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+            <text x="628" y="34" font-size="12.5" font-weight="800" fill="#065f46">3. 多模态动作输出</text>
+            <text x="628" y="54" font-size="11" fill="#334155">GMM 分布输出（防多解平均）</text>
+            <text x="628" y="72" font-size="11" fill="#334155">20 Hz 末端 7-DoF 闭环控制</text>
+
+            <line x1="849" y1="48" x2="896" y2="48" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+            <rect x="900" y="10" width="214" height="76" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+            <text x="914" y="34" font-size="12.5" font-weight="800" fill="#92400e">4. 在线 RL 微调</text>
+            <text x="914" y="54" font-size="11" fill="#334155">RLPD-SAC vs PPO (15k 步)</text>
+            <text x="914" y="72" font-size="11" fill="#d97706" font-weight="700">未见场景 69% → 84%</text>
+          </svg>
+        </div>
+
+        <div class="grid-3">
+          <div class="media-box" onclick="openLightbox('img', 'media/franka_bc_rnn_01.gif', 'Franka PickPlaceCan · BC-RNN-GMM 闭环抓取（5.05s）')">
+            <img src="media/franka_bc_rnn_01.gif" alt="Franka BC-RNN-GMM" />
+            <div class="media-caption">
+              <span><strong>BC-RNN-GMM 抓取</strong> · 5.05s</span>
+              <span class="badge">放大 ↗</span>
+            </div>
+          </div>
+
+          <div class="media-box" onclick="openLightbox('video', 'media/franka_all_tests.mp4', 'Franka 双视角（斜视 + 俯视）10/10 测试视频')">
+            <video src="media/franka_all_tests.mp4" muted loop autoplay playsinline></video>
+            <div class="media-caption">
+              <span><strong>双视角测试合集</strong> · 10/10 全通过</span>
+              <span class="badge">播放 ▶</span>
+            </div>
+          </div>
+
+          <div class="card-white" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3>模仿学习消融对比</h3>
+              <table class="data-table" style="margin-top:8px;">
+                <thead><tr><th>策略</th><th>评测集</th><th>成功率</th></tr></thead>
+                <tbody>
+                  <tr><td>BC-MLP (暖启动基线)</td><td class="mono">100 未见</td><td class="mono">69%</td></tr>
+                  <tr><td>BC-GMM (单帧)</td><td class="mono">100 随机</td><td class="mono" style="color:var(--primary);">90%</td></tr>
+                  <tr><td><strong>BC-RNN-GMM (时序)</strong></td><td class="mono">100 随机</td><td class="mono" style="color:var(--emerald);">91%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="clean" style="margin-top:10px;">
+              <li>GMM 解决多路径动作平均化（+21%）。</li>
+              <li>双视角 RGB + ResNet18 + SpatialSoftmax 完成视觉闭环验证。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Project 02 · Franka Panda 模仿学习</span>
+        <span>05 / 06</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: PROJECT 2 RL FINETUNING ==================== -->
+    <section class="slide" data-title="项目二：RLPD-SAC vs PPO 在线微调">
+      <div>
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow indigo">PROJECT 02 · OFFLINE-TO-ONLINE RL</div>
+            <h2>离线到在线 RL 微调：RLPD-SAC 重构与同预算 PPO 对照</h2>
+          </div>
+          <div class="tab-group no-print" id="rl-chart-tabs">
+            <button class="tab-btn active" data-metric="sr">成功率 (%)</button>
+            <button class="tab-btn" data-metric="steps">成功步数</button>
+          </div>
+        </div>
+
+        <div class="grid-8-12">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card left-amber">
+              <h3>原生 SAC+BC 退化原因</h3>
+              <ul class="clean">
+                <li><strong>Critic 高估</strong>：分布外动作 Q 值偏高，带偏 Actor。</li>
+                <li><strong>熵项负漂移</strong>：温度系数失衡破坏抓取精度。</li>
+                <li><strong>专家未入池</strong>：在线样本覆盖专家分布导致遗忘。</li>
+              </ul>
+            </div>
+
+            <div class="card-white left-indigo">
+              <h3>改进与对照（稀疏奖励 · 15k 步）</h3>
+              <ul class="clean">
+                <li><strong>RLPD-SAC</strong>：5-Critic + LayerNorm、MC+TD 预热 2k 步、50/50 专家在线对称采样 + BC 锚点。</li>
+                <li><strong>纯 RL PPO</strong>：同 BC 基线（69%），<code>clip=0.1</code>、<code>KL≤0.02</code>。</li>
+              </ul>
+            </div>
+
+            <div class="card-white" style="padding: 10px 14px;">
+              <table class="data-table">
+                <thead><tr><th>100 组未见场景</th><th>成功率</th><th>成功步数</th></tr></thead>
+                <tbody>
+                  <tr><td>BC 基线</td><td class="mono">69%</td><td class="mono">130.4</td></tr>
+                  <tr><td><strong>PPO (Final 15k)</strong></td><td class="mono" style="color:var(--primary);">80% (+11%)</td><td class="mono" style="color:var(--emerald);">118.3</td></tr>
+                  <tr><td><strong>RLPD-SAC (Peak 10k)</strong></td><td class="mono" style="color:var(--indigo);">84% (+15%)</td><td class="mono">121.0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card-white" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h3 style="margin:0;" id="rl-chart-title">在线微调成功率曲线（每周期 50 幕）</h3>
+                <div style="display:flex; gap:12px; font-size:12px; font-weight:600;">
+                  <span style="color:#0f4c81;">● PPO</span>
+                  <span style="color:#4f46e5;">● RLPD-SAC</span>
+                </div>
+              </div>
+              <div id="chart-rl-curve"></div>
+            </div>
+
+            <div class="card" style="padding:11px 14px; font-size:12.5px; color:var(--ink-secondary);">
+              <strong>结论：</strong>RLPD-SAC 峰值更高（100 未见场景 <strong>84%</strong>），但 12.5k 步后出现回落，需配合验证集早停；PPO 全程稳定无退化，终测 <strong>80%</strong> 且成功步数从 130.4 降至 <strong>118.3</strong>。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Project 02 · 数据源自 22_rlpd_can &amp; 23_ppo_can summary.json</span>
+        <span>06 / 06</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOC Drawer -->
+  <div class="drawer-backdrop" id="toc-backdrop">
+    <div class="drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0; font-size:16px;">目录跳转</h3>
+        <button class="btn" id="btn-toc-close">关闭 (Esc)</button>
+      </div>
+      <div class="drawer-grid" id="toc-grid"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">&times;</button>
+    <div class="lightbox-content" id="lightbox-content"></div>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentIndex = 0;
+    let mode = 'slide';
+
+    const counterEl = document.getElementById('slide-counter');
+    const progressEl = document.getElementById('progress-fill');
+    const btnSlide = document.getElementById('btn-mode-slide');
+    const btnScroll = document.getElementById('btn-mode-scroll');
+
+    function updateSlideUI() {
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === currentIndex));
+      counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
+      progressEl.style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
+      renderTOC();
+    }
+
+    function goToSlide(idx) {
+      currentIndex = Math.max(0, Math.min(slides.length - 1, idx));
+      if (mode === 'slide') {
+        updateSlideUI();
+      } else {
+        slides[currentIndex].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
+        progressEl.style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
+      }
+      closeTOC();
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      document.body.classList.toggle('mode-slide', mode === 'slide');
+      btnSlide.classList.toggle('active', mode === 'slide');
+      btnScroll.classList.toggle('active', mode === 'scroll');
+      if (mode === 'slide') updateSlideUI();
+    }
+
+    document.getElementById('btn-prev').addEventListener('click', () => goToSlide(currentIndex - 1));
+    document.getElementById('btn-next').addEventListener('click', () => goToSlide(currentIndex + 1));
+    btnSlide.addEventListener('click', () => setMode('slide'));
+    btnScroll.addEventListener('click', () => setMode('scroll'));
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+    const tocBackdrop = document.getElementById('toc-backdrop');
+    const tocGrid = document.getElementById('toc-grid');
+    function renderTOC() {
+      tocGrid.innerHTML = slides.map((s, i) => `
+        <button class="drawer-item ${i === currentIndex ? 'current' : ''}" onclick="goToSlide(${i})">
+          <div class="num">0${i + 1}</div>
+          <div class="title">${s.dataset.title || ''}</div>
+        </button>
+      `).join('');
+    }
+    function openTOC() { renderTOC(); tocBackdrop.classList.add('open'); }
+    function closeTOC() { tocBackdrop.classList.remove('open'); }
+    document.getElementById('btn-toc').addEventListener('click', openTOC);
+    document.getElementById('btn-toc-close').addEventListener('click', closeTOC);
+    tocBackdrop.addEventListener('click', (e) => { if (e.target === tocBackdrop) closeTOC(); });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxContent = document.getElementById('lightbox-content');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    window.openLightbox = function(type, src, caption) {
+      lightboxContent.innerHTML = type === 'video'
+        ? `<video src="${src}" controls autoplay loop playsinline></video>`
+        : `<img src="${src}" alt="${caption}" />`;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add('open');
+    };
+    function closeLightbox() { lightbox.classList.remove('open'); lightboxContent.innerHTML = ''; }
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeLightbox(); closeTOC(); return; }
+      if (lightbox.classList.contains('open') || tocBackdrop.classList.contains('open')) return;
+      if (e.key === 'g' || e.key === 'G') { openTOC(); return; }
+      if (mode !== 'slide') return;
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); goToSlide(currentIndex + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goToSlide(currentIndex - 1); }
+    });
+
+    // Walk demo toggle
+    let walkDemoMode = 'straight';
+    window.switchWalkDemo = function(modeType, evt) {
+      if (evt) evt.stopPropagation();
+      walkDemoMode = modeType;
+      const img = document.getElementById('walk-demo-img');
+      const label = document.getElementById('walk-demo-label');
+      const btnS = document.getElementById('btn-walk-straight');
+      const btnF = document.getElementById('btn-walk-free');
+      if (modeType === 'straight') {
+        img.src = 'media/microduck_walk_straight.gif';
+        label.innerHTML = '<strong>直线闭环行走</strong> · 5s 前进 0.97m';
+        btnS.style.background = '#e0f2fe'; btnS.style.color = '#0f172a';
+        btnF.style.background = 'transparent'; btnF.style.color = '#cbd5e1';
+      } else {
+        img.src = 'media/microduck_walk.gif';
+        label.innerHTML = '<strong>平地自由行走</strong> · 50Hz 闭环';
+        btnF.style.background = '#e0f2fe'; btnF.style.color = '#0f172a';
+        btnS.style.background = 'transparent'; btnS.style.color = '#cbd5e1';
+      }
+    };
+    window.openWalkLightbox = function() {
+      if (walkDemoMode === 'straight') {
+        openLightbox('img', 'media/microduck_walk_straight.gif', '直线闭环行走（5.0s 前进 0.97m）');
+      } else {
+        openLightbox('img', 'media/microduck_walk.gif', '平地自由行走（50Hz 闭环）');
+      }
+    };
+
+    // Chart 1: C++ Latency
+    function renderLatencyChart() {
+      const data = [
+        { label: 'Mean', val: 23.1, color: '#0f4c81' },
+        { label: 'P50',  val: 22.9, color: '#0284c7' },
+        { label: 'P95',  val: 32.9, color: '#0ea5e9' },
+        { label: 'P99',  val: 36.9, color: '#4f46e5' },
+        { label: 'Max',  val: 51.5, color: '#f59e0b' }
+      ];
+      const maxVal = 60, w = 510, h = 158, padL = 44, padR = 16, padT = 18, padB = 26;
+      const innerW = w - padL - padR, innerH = h - padT - padB;
+      const barW = 46, gap = (innerW - data.length * barW) / (data.length + 1);
+      let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">`;
+      [0, 20, 40, 60].forEach(t => {
+        const y = padT + innerH - (t / maxVal) * innerH;
+        svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" font-size="10.5" fill="#64748b" text-anchor="end">${t}µs</text>`;
+      });
+      data.forEach((d, i) => {
+        const x = padL + gap + i * (barW + gap);
+        const bh = (d.val / maxVal) * innerH, y = padT + innerH - bh;
+        svg += `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="6" fill="${d.color}"/>`;
+        svg += `<text x="${x + barW/2}" y="${y - 5}" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">${d.val}µs</text>`;
+        svg += `<text x="${x + barW/2}" y="${h - 8}" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">${d.label}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('chart-latency').innerHTML = svg;
+    }
+
+    // Chart 2: 8-Dir Push
+    function renderPushChart() {
+      const dirs = [
+        { deg: 0, status: 'fail' }, { deg: 45, status: 'fail' },
+        { deg: 90, status: 'hold' }, { deg: 135, status: 'rec' },
+        { deg: 180, status: 'rec' }, { deg: 225, status: 'rec' },
+        { deg: 270, status: 'hold' }, { deg: 315, status: 'rec' }
+      ];
+      const colors = { hold: '#059669', rec: '#0284c7', fail: '#e11d48' };
+      const w = 510, h = 158, cx = 105, cy = 80, rOuter = 58;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">`;
+      [22, 40, rOuter].forEach(r => svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2e8f0"/>`);
+      svg += `<circle cx="${cx}" cy="${cy}" r="11" fill="#0f4c81"/><text x="${cx}" y="${cy + 3.5}" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">MD</text>`;
+      dirs.forEach(d => {
+        const rad = (d.deg - 90) * Math.PI / 180;
+        const x1 = cx + Math.cos(rad)*14, y1 = cy + Math.sin(rad)*14;
+        const x2 = cx + Math.cos(rad)*rOuter, y2 = cy + Math.sin(rad)*rOuter;
+        const lx = cx + Math.cos(rad)*(rOuter+14), ly = cy + Math.sin(rad)*(rOuter+14);
+        svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${colors[d.status]}" stroke-width="2.4"/>`;
+        svg += `<circle cx="${x2}" cy="${y2}" r="5.5" fill="${colors[d.status]}"/>`;
+        svg += `<text x="${lx}" y="${ly + 3.5}" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">${d.deg}°</text>`;
+      });
+      const sx = 205;
+      svg += `<circle cx="${sx+5}" cy="36" r="4.5" fill="#059669"/><text x="${sx+15}" y="40" font-size="11" fill="#334155">抗扰未倒 (2)：90°、270°</text>`;
+      svg += `<circle cx="${sx+5}" cy="60" r="4.5" fill="#0284c7"/><text x="${sx+15}" y="64" font-size="11" fill="#334155">自动爬起 (4)：135° / 180° / 225° / 315°</text>`;
+      svg += `<text x="${sx+15}" y="82" font-size="10.5" fill="#64748b">耗时 1.36s ~ 2.92s，恢复 z=0.115m</text>`;
+      svg += `<circle cx="${sx+5}" cy="104" r="4.5" fill="#e11d48"/><text x="${sx+15}" y="108" font-size="11" fill="#334155">失败 (2)：0°、45°</text>`;
+      svg += `<text x="${sx}" y="136" font-size="11" font-weight="700" fill="#0f4c81">3.0s 自主巡航位移：0.334 m</text>`;
+      svg += `</svg>`;
+      document.getElementById('chart-push').innerHTML = svg;
+    }
+
+    // Chart 3: RLPD-SAC vs PPO
+    const rlpdData = [
+      { step: 0, sr: 69, steps: 130.4 }, { step: 2500, sr: 74, steps: 121.4 },
+      { step: 5000, sr: 72, steps: 120.5 }, { step: 7500, sr: 72, steps: 118.6 },
+      { step: 10000, sr: 86, steps: 120.3 }, { step: 12500, sr: 78, steps: 118.0 },
+      { step: 15000, sr: 60, steps: 117.4 }
+    ];
+    const ppoData = [
+      { step: 0, sr: 69, steps: 130.4 }, { step: 2048, sr: 70, steps: 130.0 },
+      { step: 4096, sr: 82, steps: 122.8 }, { step: 6144, sr: 82, steps: 118.0 },
+      { step: 8192, sr: 88, steps: 119.1 }, { step: 10240, sr: 80, steps: 117.4 },
+      { step: 12288, sr: 84, steps: 119.5 }, { step: 14336, sr: 82, steps: 117.7 },
+      { step: 15000, sr: 80, steps: 116.4 }
+    ];
+
+    function renderRLCurve(metric = 'sr') {
+      const w = 620, h = 258, padL = 48, padR = 24, padT = 22, padB = 32;
+      const innerW = w - padL - padR, innerH = h - padT - padB;
+      const isSR = metric === 'sr';
+      const minY = isSR ? 50 : 110, maxY = isSR ? 95 : 135;
+      const ticks = isSR ? [50, 60, 70, 80, 90] : [110, 115, 120, 125, 130, 135];
+      const mapX = (s) => padL + (s / 15000) * innerW;
+      const mapY = (v) => padT + innerH - ((v - minY) / (maxY - minY)) * innerH;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">`;
+      ticks.forEach(t => {
+        const y = mapY(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" font-size="10.5" fill="#64748b" text-anchor="end">${isSR ? t + '%' : t}</text>`;
+      });
+      [0, 3000, 6000, 9000, 12000, 15000].forEach(s => {
+        svg += `<text x="${mapX(s)}" y="${h - 8}" font-size="10.5" fill="#64748b" text-anchor="middle">${s === 0 ? '0' : (s/1000) + 'k'}</text>`;
+      });
+      const by = mapY(isSR ? 69 : 130.4);
+      svg += `<line x1="${padL}" y1="${by}" x2="${w - padR}" y2="${by}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="6,4"/>`;
+      svg += `<text x="${w - padR - 4}" y="${by - 5}" font-size="10" font-weight="700" fill="#64748b" text-anchor="end">BC 基线 (${isSR ? '69%' : '130.4'})</text>`;
+
+      function drawSeries(arr, color) {
+        const pts = arr.map(d => `${mapX(d.step).toFixed(1)},${mapY(isSR ? d.sr : d.steps).toFixed(1)}`).join(' ');
+        svg += `<polyline fill="none" stroke="${color}" stroke-width="2.8" stroke-linejoin="round" points="${pts}"/>`;
+        arr.forEach((d, idx) => {
+          const cx = mapX(d.step), cy = mapY(isSR ? d.sr : d.steps);
+          svg += `<circle cx="${cx}" cy="${cy}" r="4" fill="#fff" stroke="${color}" stroke-width="2.3"/>`;
+          if (idx === arr.length - 1 || (isSR && (d.sr === 88 || d.sr === 86))) {
+            svg += `<text x="${cx}" y="${cy - 10}" font-size="10.5" font-weight="700" fill="${color}" text-anchor="middle">${isSR ? d.sr + '%' : d.steps}</text>`;
+          }
+        });
+      }
+      drawSeries(rlpdData, '#4f46e5');
+      drawSeries(ppoData, '#0f4c81');
+      if (isSR) {
+        const px = mapX(10000), py = mapY(86);
+        svg += `<rect x="${px - 62}" y="${py + 12}" width="128" height="21" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>`;
+        svg += `<text x="${px + 2}" y="${py + 26}" font-size="10" font-weight="700" fill="#4f46e5" text-anchor="middle">100未见终测 84%</text>`;
+      }
+      svg += `</svg>`;
+      document.getElementById('chart-rl-curve').innerHTML = svg;
+    }
+
+    document.querySelectorAll('#rl-chart-tabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#rl-chart-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const m = btn.dataset.metric;
+        document.getElementById('rl-chart-title').textContent = m === 'sr'
+          ? '在线微调成功率曲线（每周期 50 幕）'
+          : '成功回合平均步数（越低越快）';
+        renderRLCurve(m);
+      });
+    });
+
+    updateSlideUI();
+    if (window.innerWidth < 900) { setMode('scroll'); }
+    renderLatencyChart();
+    renderPushChart();
+    renderRLCurve('sr');
+  </script>
+</body>
+</html>

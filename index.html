@@ -649,69 +649,64 @@
       </div>
 
       <!-- 2.2 Pipeline + Imitation Learning Ablation -->
-      <div class="grid-12-8" style="margin-bottom: 18px;">
-        <div class="card-white">
-          <h3>两条技术支线：低维状态（Low-Dim） vs 双视角视觉闭环（Vision RGB）</h3>
-          <svg viewBox="0 0 680 176" width="100%" height="168" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:10px;">
-            <!-- Track A: Low-Dim -->
-            <text x="6" y="16" font-size="11" font-weight="800" fill="#0f4c81">支线 A · 低维状态空间 (23D: 末端位姿/夹爪 + 物体状态)</text>
-            <rect x="4" y="24" width="146" height="58" rx="8" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.4"/>
-            <text x="14" y="45" font-size="11" font-weight="700" fill="#0f4c81">200 条 PH 遥操作</text>
-            <text x="14" y="64" font-size="10.5" fill="#334155">20,157 条低维转移</text>
+      <div class="card-white" style="margin-bottom: 18px;">
+        <h3>两条技术支线：低维状态（Low-Dim） vs 双视角视觉闭环（Vision RGB）</h3>
 
-            <line x1="150" y1="53" x2="176" y2="53" stroke="#0f4c81" stroke-width="1.6" marker-end="url(#arrow)"/>
-
-            <rect x="180" y="24" width="220" height="58" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
-            <text x="190" y="45" font-size="11" font-weight="700" fill="#065f46">状态模仿学习消融</text>
-            <text x="190" y="64" font-size="10.5" fill="#334155">BC-MLP 69% / GMM 90% / RNN-GMM 91%</text>
-
-            <line x1="400" y1="53" x2="426" y2="53" stroke="#0f4c81" stroke-width="1.6" marker-end="url(#arrow)"/>
-
-            <rect x="430" y="24" width="244" height="58" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
-            <text x="440" y="45" font-size="11" font-weight="700" fill="#92400e">低维离线到在线 RL 微调 (15k 步)</text>
-            <text x="440" y="64" font-size="10.5" fill="#334155">69% → PPO 80% / RLPD-SAC 峰值 84%</text>
-
-            <!-- Track B: Vision RGB -->
-            <text x="6" y="106" font-size="11" font-weight="800" fill="#4f46e5">支线 B · 双视角视觉闭环 (斜视 agentview + 腕部/俯视 RGB)</text>
-            <rect x="4" y="114" width="146" height="58" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/>
-            <text x="14" y="135" font-size="11" font-weight="700" fill="#3730a3">仿真状态回放重渲染</text>
-            <text x="14" y="154" font-size="10.5" fill="#334155">生成双视角 RGB 观测集</text>
-
-            <line x1="150" y1="143" x2="176" y2="143" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#arrow)"/>
-
-            <rect x="180" y="114" width="220" height="58" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/>
-            <text x="190" y="135" font-size="11" font-weight="700" fill="#3730a3">视觉 BC 闭环策略</text>
-            <text x="190" y="154" font-size="10.5" fill="#334155">ResNet18 + SpatialSoftmax + GMM (50%)</text>
-
-            <line x1="400" y1="143" x2="426" y2="143" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#arrow)"/>
-
-            <rect x="430" y="114" width="244" height="58" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="1.4"/>
-            <text x="440" y="135" font-size="11" font-weight="700" fill="#9d174d">视觉 BC 在线 RL 微调 (冻结 CNN)</text>
-            <text x="440" y="154" font-size="10.5" fill="#334155">视觉 PPO 50% → 60%（纯视觉 SAC 退化）</text>
-          </svg>
-          <ul class="clean">
-            <li>先在低维状态空间完成模仿学习时序消融与 RLPD-SAC / PPO 大样本（100 组未见场景）归因对照。</li>
-            <li>再通过仿真状态回放重渲染双视角 RGB，构建 <code>ResNet18 + SpatialSoftmax + GMM</code> 视觉 BC 闭环，并在冻结视觉编码器下进一步验证视觉在线 RL 微调。</li>
-          </ul>
+        <!-- Track A -->
+        <div style="margin-top: 12px; margin-bottom: 14px;">
+          <div style="font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">支线 A · 低维状态空间（23D：末端位姿/夹爪 + 物体状态）</div>
+          <div style="display: grid; grid-template-columns: 1fr auto 1.25fr auto 1.35fr; align-items: center; gap: 10px;">
+            <div style="background:#f0f9ff; border:1.5px solid #0ea5e9; border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:800; color:#0f4c81;">200 条 PH 遥操作</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">20,157 条低维转移</div>
+            </div>
+            <div style="font-size:18px; font-weight:800; color:#0f4c81;">→</div>
+            <div style="background:#ecfdf5; border:1.5px solid #059669; border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:800; color:#065f46;">状态模仿学习消融</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">BC-MLP 69% / GMM 90% / RNN-GMM 91%</div>
+            </div>
+            <div style="font-size:18px; font-weight:800; color:#0f4c81;">→</div>
+            <div style="background:#fffbeb; border:1.5px solid #d97706; border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:800; color:#92400e;">低维离线到在线 RL 微调（15k 步）</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">69% → PPO 80% / RLPD-SAC 峰值 84%</div>
+            </div>
+          </div>
         </div>
 
-        <div class="card-white">
-          <h3>模仿学习消融对比（低维状态 vs 双视角视觉）</h3>
-          <table class="data-table" style="margin-bottom: 12px;">
-            <thead><tr><th>策略结构</th><th>输入模态</th><th>评测规模</th><th>成功率</th></tr></thead>
-            <tbody>
-              <tr><td>BC-MLP (RL 起点)</td><td>低维状态</td><td class="mono">100 未见</td><td class="mono">69%</td></tr>
-              <tr><td>BC-GMM (单帧)</td><td>低维状态</td><td class="mono">100 随机</td><td class="mono" style="color:var(--primary);">90%</td></tr>
-              <tr><td><strong>BC-RNN-GMM (时序)</strong></td><td>低维状态</td><td class="mono">100 随机</td><td class="mono" style="color:var(--emerald);">91%</td></tr>
-              <tr><td><strong>Vision BC-GMM</strong></td><td>双视角 RGB</td><td class="mono">20 配对未见</td><td class="mono" style="color:var(--indigo);">50%</td></tr>
-              <tr><td><strong>Vision BC + PPO 微调</strong></td><td>双视角 RGB</td><td class="mono">20 配对未见</td><td class="mono" style="color:var(--emerald);">60% (+10%)</td></tr>
-            </tbody>
-          </table>
-          <ul class="clean">
-            <li>低维下 GMM 解决多路径平均化（+21%），RNN 区分接近/抓取/放置阶段。</li>
-            <li>视觉 BC 在冻结 ResNet18 编码器后，纯 SAC 微调易塌陷（50%→0%），PPO 微调可稳步提至 <strong>60%</strong>。</li>
-          </ul>
+        <!-- Track B -->
+        <div>
+          <div style="font-size: 13px; font-weight: 800; color: var(--indigo); margin-bottom: 8px;">支线 B · 双视角视觉闭环（斜视 agentview + 腕部/俯视 RGB）</div>
+          <div style="display: grid; grid-template-columns: 1fr auto 1.25fr auto 1.35fr; align-items: center; gap: 10px;">
+            <div style="background:#eef2ff; border:1.5px solid #4f46e5; border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:800; color:#3730a3;">仿真状态回放重渲染</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">生成双视角 RGB 观测集</div>
+            </div>
+            <div style="font-size:18px; font-weight:800; color:#4f46e5;">→</div>
+            <div style="background:#eef2ff; border:1.5px solid #4f46e5; border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:800; color:#3730a3;">视觉 BC 闭环策略</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">ResNet18 + SpatialSoftmax + GMM（50%）</div>
+            </div>
+            <div style="font-size:18px; font-weight:800; color:#4f46e5;">→</div>
+            <div style="background:#fdf2f8; border:1.5px solid #db2777; border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:800; color:#9d174d;">视觉 BC 在线 RL 微调（冻结 CNN）</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">视觉 PPO 50% → 60%（纯视觉 SAC 退化）</div>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <div class="card-white" style="margin-bottom: 18px;">
+        <h3>模仿学习消融对比（低维状态 vs 双视角视觉）</h3>
+        <table class="data-table" style="margin-bottom: 12px;">
+          <thead><tr><th>策略结构</th><th>输入模态</th><th>评测规模</th><th>成功率</th><th>关键结论</th></tr></thead>
+          <tbody>
+            <tr><td>BC-MLP（RL 起点）</td><td>低维状态</td><td class="mono">100 未见</td><td class="mono">69%</td><td>单峰 MSE 对多路径取平均，易偏离</td></tr>
+            <tr><td>BC-GMM（单帧）</td><td>低维状态</td><td class="mono">100 随机</td><td class="mono" style="color:var(--primary);">90%</td><td>混合高斯分布解决多解平均化（+21%）</td></tr>
+            <tr><td><strong>BC-RNN-GMM（时序）</strong></td><td>低维状态</td><td class="mono">100 随机</td><td class="mono" style="color:var(--emerald);">91%</td><td>LSTM 隐状态区分接近/抓取/搬运/释放阶段</td></tr>
+            <tr><td><strong>Vision BC-GMM</strong></td><td>双视角 RGB</td><td class="mono">20 配对未见</td><td class="mono" style="color:var(--indigo);">50%</td><td>ResNet18 + SpatialSoftmax 保留 2D 关键点坐标</td></tr>
+            <tr><td><strong>Vision BC + PPO 微调</strong></td><td>双视角 RGB</td><td class="mono">20 配对未见</td><td class="mono" style="color:var(--emerald);">60% (+10%)</td><td>冻结 CNN 仅微调策略头，纯视觉 SAC 退化至 0%</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <!-- 2.3 RLPD-SAC vs Vanilla SAC Comparison Table -->

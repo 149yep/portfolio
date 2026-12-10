@@ -737,30 +737,22 @@
           </tbody>
         </table>
 
-        <!-- 3 Concise Summary Cards -->
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px;">
-
-          <div class="card" style="background:#f0fdf4; border:1px solid #bbf7d0; border-top:3px solid #059669; font-size:12.5px; color:var(--ink-secondary); line-height:1.6;">
-            <div style="font-size:13.5px; font-weight:800; color:#065f46; margin-bottom:6px;">1. GMM (52%) vs DP (92%)</div>
-            • <strong>瓶颈</strong>：视觉噪声下单步预测累积误差大。<br/>
-            • <strong>改进</strong>：同冻结 137D 特征，换 1D U-Net 扩散动作块（<code>Ta=4</code>）。<br/>
-            • <strong>收益</strong>：动作块平滑轨迹，成功率 <strong>+40%</strong>，步数 <code>163→112</code>。
+        <!-- 3 One-Line Conclusion Cards -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px;">
+          <div class="card" style="background:#f0fdf4; border:1px solid #bbf7d0; border-top:3px solid #059669; padding:12px 14px; font-size:12.5px; color:var(--ink-secondary); line-height:1.55;">
+            <div style="font-size:13.5px; font-weight:800; color:#065f46; margin-bottom:4px;">1. GMM (52%) → DP (92%)</div>
+            同冻结视觉特征下，动作块扩散（<code>Ta=4</code>）压制单步累积误差，成功率 <strong>+40%</strong>、步数 <code>163→112</code>。
           </div>
 
-          <div class="card" style="background:#eef2ff; border:1px solid #c7d2fe; border-top:3px solid #4f46e5; font-size:12.5px; color:var(--ink-secondary); line-height:1.6;">
-            <div style="font-size:13.5px; font-weight:800; color:#3730a3; margin-bottom:6px;">2. SAC 重构 (88%) vs PPO (70%)</div>
-            • <strong>定位</strong>：原生 SAC 因 OOD 高估、熵负漂移、专家稀释塌陷至 0%。<br/>
-            • <strong>改进</strong>：5-Critic + 关熵备份 + 预热 + 50/50 专家池 + BC 锚点。<br/>
-            • <strong>对比</strong>：小预算有演示选 <strong>RLPD-SAC</strong>（88%）；大并行/稳健优先选 <strong>PPO</strong>（70%）。
+          <div class="card" style="background:#eef2ff; border:1px solid #c7d2fe; border-top:3px solid #4f46e5; padding:12px 14px; font-size:12.5px; color:var(--ink-secondary); line-height:1.55;">
+            <div style="font-size:13.5px; font-weight:800; color:#3730a3; margin-bottom:4px;">2. RLPD-SAC (88%) vs PPO (70%)</div>
+            重构后根治原生 SAC 塌陷（<code>0%→88%</code>）；小预算有演示选 <strong>RLPD-SAC</strong>，大并行/稳健选 <strong>PPO</strong>。
           </div>
 
-          <div class="card" style="background:#fdf2f8; border:1px solid #fbcfe8; border-top:3px solid #db2777; font-size:12.5px; color:var(--ink-secondary); line-height:1.6;">
-            <div style="font-size:13.5px; font-weight:800; color:#9d174d; margin-bottom:6px;">3. 6D 触觉引入与归因</div>
-            • <strong>实现</strong>：<code>mj_contactForce</code> 提指尖 <code>Fn/Ft/滑移比</code> + 摩擦质量随机化。<br/>
-            • <strong>排雷</strong>：EV <code>0.65→0.86</code>；加 <strong>Contact Gate</strong> 消偏置泄漏；<code>env.step</code> 重放去伪力。<br/>
-            • <strong>归因</strong>：刚体满力夹持裕量大（<code>Fn≈30~90N</code>）+ 离线/在线物理域偏移，触觉须用于力控/插拔与同步数采。
+          <div class="card" style="background:#fdf2f8; border:1px solid #fbcfe8; border-top:3px solid #db2777; padding:12px 14px; font-size:12.5px; color:var(--ink-secondary); line-height:1.55;">
+            <div style="font-size:13.5px; font-weight:800; color:#9d174d; margin-bottom:4px;">3. 6D 触觉消融结论</div>
+            Critic EV <code>0.65→0.86</code>；刚体满力夹爪裕量大且存在离线域偏移，触觉收益集中于力控/插拔与同步数采。
           </div>
-
         </div>
       </div>
 

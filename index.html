@@ -419,10 +419,26 @@
 
       <!-- 1.1 Demo Gallery (4 Live GIFs) -->
       <div class="grid-2" style="margin-bottom: 20px;">
+        <div class="media-box" onclick="openLightbox('img', 'media/microduck_full_loop.gif?v=20261210', 'Microduck 三策略一镜到底全闭环：RL_WALK → 热切 RL_HOP → 0° 强力踹翻 → 0.84s 自动爬起 → 无缝切回 RL_WALK')">
+          <img src="media/microduck_full_loop.gif?v=20261210" alt="Microduck 三策略一镜到底全闭环" />
+          <div class="media-caption">
+            <span><strong>1. 三策略一镜到底闭环</strong> · 行走→跳跃→0°踹翻→0.84s 爬起</span>
+            <span class="badge">放大 ↗</span>
+          </div>
+        </div>
+
+        <div class="media-box" onclick="openLightbox('img', 'media/microduck_hop.gif?v=20261210', 'Microduck 双足周期跳跃 Sim2Sim（Stage-2 课程对称微调 · 腾空 z=0.163m · 左右膝对称偏差 4.0° · 头部偏移 ≤13.5°）')">
+          <img src="media/microduck_hop.gif?v=20261210" alt="Microduck 双足周期跳跃" />
+          <div class="media-caption">
+            <span><strong>2. 双足对称跳跃</strong> · 腾空 z=0.163m · 膝盖对称偏差 4.0°</span>
+            <span class="badge">放大 ↗</span>
+          </div>
+        </div>
+
         <div class="media-box" onclick="openLightbox('img', 'media/microduck_walk_straight.gif?v=20261204c', 'Microduck 直线闭环行走（航向闭环锁定 · 5.0s 前进 1.01m，朝向稳定在 -11°~+5°）')">
           <img src="media/microduck_walk_straight.gif?v=20261204c" alt="Microduck 直线闭环行走" />
           <div class="media-caption">
-            <span><strong>1. 直线闭环行走</strong> · 5.0s 前进 1.01m（航向锁定）</span>
+            <span><strong>3. 直线闭环行走</strong> · 5.0s 前进 1.01m（航向锁定）</span>
             <span class="badge">放大 ↗</span>
           </div>
         </div>
@@ -430,23 +446,7 @@
         <div class="media-box" onclick="openLightbox('img', 'media/microduck_recovery.gif', 'Microduck 状态机热切演示：行走 → 踹翻 → 0.96s 自动爬起 → 无缝切回行走')">
           <img src="media/microduck_recovery.gif" alt="Microduck 踹翻自主起身" />
           <div class="media-caption">
-            <span><strong>2. 踹翻自主起身</strong> · 0.96s 自动爬起并切回行走</span>
-            <span class="badge">放大 ↗</span>
-          </div>
-        </div>
-
-        <div class="media-box" onclick="openLightbox('img', 'media/microduck_hop.gif?v=20261206', 'Microduck 双足周期跳跃 Sim2Sim（0.8s 周期 · 腾空 z=0.166m · 双腿对称均值偏差 7.1° · 5跳总偏航仅 5.0°）')">
-          <img src="media/microduck_hop.gif?v=20261206" alt="Microduck 双足周期跳跃" />
-          <div class="media-caption">
-            <span><strong>3. 双足周期跳跃</strong> · 腾空 z=0.166m · 偏航仅 5°</span>
-            <span class="badge">放大 ↗</span>
-          </div>
-        </div>
-
-        <div class="media-box" onclick="openLightbox('img', 'media/microduck_walk.gif', 'Microduck 平地自由行走（MuJoCo 零样本 Sim2Sim · 50Hz 策略 / 500Hz 物理）')">
-          <img src="media/microduck_walk.gif" alt="Microduck 平地自由行走" />
-          <div class="media-caption">
-            <span><strong>4. 平地自由行走</strong> · 50Hz 策略 / 500Hz MuJoCo 仿真</span>
+            <span><strong>4. 踹翻自主起身</strong> · 0.96s 自动爬起并切回行走</span>
             <span class="badge">放大 ↗</span>
           </div>
         </div>
@@ -586,23 +586,23 @@
       <div class="grid-2">
         <div class="card-white">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <h3 style="margin:0;">C++ 50Hz 控制环耗时分布（1,688 帧）</h3>
+            <h3 style="margin:0;">C++ 50Hz 控制环耗时分布（1,106 帧）</h3>
             <span class="tag blue">周期预算 20,000 µs</span>
           </div>
           <div id="chart-latency"></div>
           <p style="font-size:12.5px; color:var(--muted); margin-top:6px;">
-            均值 <strong>23.1 µs</strong>，P99 <strong>36.9 µs</strong>（仅占 50Hz 周期 0.184%），3 套 GTest 单元测试通过。
+            均值 <strong>18.4 µs</strong>，P99 <strong>28.7 µs</strong>（仅占 50Hz 周期 0.143%），3 套 GTest 单元测试全部通过。
           </p>
         </div>
 
         <div class="card-white">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <h3 style="margin:0;">8 方向踹翻恢复评测（0.65 m/s, 4.5 rad/s）</h3>
-            <span class="tag green">6/8 存活 · 平均 1.93s</span>
+            <span class="tag green">8 / 8 (100%) · 平均 1.36s</span>
           </div>
           <div id="chart-push"></div>
           <p style="font-size:12.5px; color:var(--muted); margin-top:6px;">
-            90°/270° 侧推未倒；135°~315° 均在 1.36~2.92s 自动爬起切回行走；0°/45° 正前冲量卡滞失败。
+            复盘早期 0°/45° 失败定位出单维阈值盲区，改为<strong>耦合门控</strong>（<code>gz&gt;-0.82 &amp;&amp; MAE&gt;0.45</code>）后 8 方向全部通过，平均爬起缩短至 <strong>1.36s</strong>。
           </p>
         </div>
       </div>
@@ -612,12 +612,12 @@
     <section id="project-franka">
       <div class="section-head">
         <div>
-          <div class="section-tag indigo">PROJECT 02 · 2026.10 – 2026.11</div>
-          <h2>Franka Panda 机械臂模仿学习与离线到在线强化学习微调</h2>
+          <div class="section-tag indigo">PROJECT 02 · 2026.10 – 2026.12</div>
+          <h2>Franka Panda 机械臂模仿学习、视觉 RL 微调与触觉对照实验</h2>
         </div>
         <div class="tags" style="margin:0;">
-          <span class="tag indigo">robomimic Can (PH)</span>
-          <span class="tag green">BC-RNN-GMM 91% · RL 微调 69%→84%</span>
+          <span class="tag indigo">BC-RNN-GMM 91% · Diffusion 86%</span>
+          <span class="tag green">Visual PPO 50%→70% (95% CI 显著)</span>
         </div>
       </div>
 
@@ -654,57 +654,58 @@
 
         <!-- Track A -->
         <div style="margin-top: 12px; margin-bottom: 14px;">
-          <div style="font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">支线 A · 低维状态空间（23D：末端位姿/夹爪 + 物体状态）</div>
+          <div style="font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">路线一 · 低维状态模仿学习范式对比（GMM vs RNN vs Diffusion Policy，100 组未见场景）</div>
           <div style="display: grid; grid-template-columns: 1fr auto 1.25fr auto 1.35fr; align-items: center; gap: 10px;">
             <div style="background:#f0f9ff; border:1.5px solid #0ea5e9; border-radius:10px; padding:12px 14px;">
               <div style="font-size:14px; font-weight:800; color:#0f4c81;">200 条 PH 遥操作</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">20,157 条低维转移</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">180 训练 / 20 验证 · 23D 状态</div>
             </div>
             <div style="font-size:18px; font-weight:800; color:#0f4c81;">→</div>
             <div style="background:#ecfdf5; border:1.5px solid #059669; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#065f46;">状态模仿学习消融</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">BC-MLP 69% / GMM 90% / RNN-GMM 91%</div>
+              <div style="font-size:14px; font-weight:800; color:#065f46;">混合高斯多模态（GMM / RNN）</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">BC-GMM 90% / BC-RNN-GMM 91%</div>
             </div>
             <div style="font-size:18px; font-weight:800; color:#0f4c81;">→</div>
             <div style="background:#fffbeb; border:1.5px solid #d97706; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#92400e;">低维离线到在线 RL 微调（15k 步）</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">69% → PPO 80% / RLPD-SAC 峰值 84%</div>
+              <div style="font-size:14px; font-weight:800; color:#92400e;">Diffusion Policy（1D U-Net + DDIM）</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">执行窗 Ta=8 (73%) → Ta=4 (86%, +13%)</div>
             </div>
           </div>
         </div>
 
         <!-- Track B -->
         <div>
-          <div style="font-size: 13px; font-weight: 800; color: var(--indigo); margin-bottom: 8px;">支线 B · 双视角视觉闭环（斜视 agentview + 腕部/俯视 RGB）</div>
+          <div style="font-size: 13px; font-weight: 800; color: var(--indigo); margin-bottom: 8px;">路线二 · 双视角视觉 BC 闭环微调与触觉对照（50 组独立未见场景 seed=70000）</div>
           <div style="display: grid; grid-template-columns: 1fr auto 1.25fr auto 1.35fr; align-items: center; gap: 10px;">
             <div style="background:#eef2ff; border:1.5px solid #4f46e5; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#3730a3;">仿真状态回放重渲染</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">生成双视角 RGB 观测集</div>
+              <div style="font-size:14px; font-weight:800; color:#3730a3;">双视角视觉 BC-GMM 基线</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">ResNet18 + SpatialSoftmax · 50.0%</div>
             </div>
             <div style="font-size:18px; font-weight:800; color:#4f46e5;">→</div>
             <div style="background:#eef2ff; border:1.5px solid #4f46e5; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#3730a3;">视觉 BC 闭环策略</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">ResNet18 + SpatialSoftmax + GMM（50%）</div>
+              <div style="font-size:14px; font-weight:800; color:#3730a3;">在线 RL 微调（SAC 归因 vs PPO）</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">Visual PPO 50%→70% (CI [+6%, +34%])</div>
             </div>
             <div style="font-size:18px; font-weight:800; color:#4f46e5;">→</div>
             <div style="background:#fdf2f8; border:1.5px solid #db2777; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#9d174d;">视觉 BC 在线 RL 微调（冻结 CNN）</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">视觉 PPO 50% → 60%（纯视觉 SAC 退化）</div>
+              <div style="font-size:14px; font-weight:800; color:#9d174d;">引入双指尖 3D 接触力对照</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">Critic EV: 0.65→0.86 · 揭示信息不对称</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="card-white" style="margin-bottom: 18px;">
-        <h3>模仿学习消融对比（低维状态 vs 双视角视觉）</h3>
+        <h3>路线一 &amp; 路线二核心消融对比</h3>
         <table class="data-table" style="margin-bottom: 12px;">
           <thead><tr><th>策略结构</th><th>输入模态</th><th>评测规模</th><th>成功率</th><th>关键结论</th></tr></thead>
           <tbody>
-            <tr><td>BC-MLP（RL 起点）</td><td>低维状态</td><td class="mono">100 未见</td><td class="mono">69%</td><td>单峰 MSE 对多路径取平均，易偏离</td></tr>
-            <tr><td>BC-GMM（单帧）</td><td>低维状态</td><td class="mono">100 随机</td><td class="mono" style="color:var(--primary);">90%</td><td>混合高斯分布解决多解平均化（+21%）</td></tr>
+            <tr><td>BC-GMM（单帧）</td><td>低维状态</td><td class="mono">100 随机</td><td class="mono" style="color:var(--primary);">90%</td><td>混合高斯显式建模多解，避免 MSE 平均化</td></tr>
             <tr><td><strong>BC-RNN-GMM（时序）</strong></td><td>低维状态</td><td class="mono">100 随机</td><td class="mono" style="color:var(--emerald);">91%</td><td>LSTM 隐状态区分接近/抓取/搬运/释放阶段</td></tr>
-            <tr><td><strong>Vision BC-GMM</strong></td><td>双视角 RGB</td><td class="mono">20 配对未见</td><td class="mono" style="color:var(--indigo);">50%</td><td>ResNet18 + SpatialSoftmax 保留 2D 关键点坐标</td></tr>
-            <tr><td><strong>Vision BC + PPO 微调</strong></td><td>双视角 RGB</td><td class="mono">20 配对未见</td><td class="mono" style="color:var(--emerald);">60% (+10%)</td><td>冻结 CNN 仅微调策略头，纯视觉 SAC 退化至 0%</td></tr>
+            <tr><td><strong>Diffusion Policy (Ta=8 → Ta=4)</strong></td><td>低维状态</td><td class="mono">100 未见</td><td class="mono" style="color:var(--primary);">73% → 86%</td><td>同权重缩减开环执行窗 8→4 步，接触期纠偏 +13%</td></tr>
+            <tr><td><strong>Visual BC-GMM（基线）</strong></td><td>双视角 RGB</td><td class="mono">50 独立未见</td><td class="mono" style="color:var(--indigo);">50.0%</td><td>ResNet18 + SpatialSoftmax 保留 2D 关键点坐标</td></tr>
+            <tr><td><strong>Visual PPO 微调（无触觉对照）</strong></td><td>双视角 RGB</td><td class="mono">50 独立未见</td><td class="mono" style="color:var(--emerald);">70.0% (+20%)</td><td>VF 预热 + clip=0.1，95% CI [+6%, +34%] 显著提升</td></tr>
+            <tr><td><strong>Visual-Tactile PPO（仅 Critic 触觉）</strong></td><td>RGB + 6D 接触力</td><td class="mono">50 独立未见</td><td class="mono" style="color:var(--indigo);">60.0% (25景峰72%)</td><td>预热 Critic EV 0.652→0.861 提速收敛，Actor 缺触觉导致后期信息不对称</td></tr>
           </tbody>
         </table>
       </div>
@@ -818,16 +819,16 @@
     lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-    // Chart 1: C++ Latency
+    // Chart 1: C++ Latency (updated from latest 8/8 benchmark)
     function renderLatencyChart() {
       const data = [
-        { label: 'Mean', val: 23.1, color: '#0f4c81' },
-        { label: 'P50',  val: 22.9, color: '#0284c7' },
-        { label: 'P95',  val: 32.9, color: '#0ea5e9' },
-        { label: 'P99',  val: 36.9, color: '#4f46e5' },
-        { label: 'Max',  val: 51.5, color: '#f59e0b' }
+        { label: 'Mean', val: 18.4, color: '#0f4c81' },
+        { label: 'P50',  val: 18.8, color: '#0284c7' },
+        { label: 'P95',  val: 25.1, color: '#0ea5e9' },
+        { label: 'P99',  val: 28.7, color: '#4f46e5' },
+        { label: 'Max',  val: 60.7, color: '#f59e0b' }
       ];
-      const maxVal = 60, w = 510, h = 165, padL = 44, padR = 16, padT = 18, padB = 26;
+      const maxVal = 70, w = 510, h = 165, padL = 44, padR = 16, padT = 18, padB = 26;
       const innerW = w - padL - padR, innerH = h - padT - padB;
       const barW = 46, gap = (innerW - data.length * barW) / (data.length + 1);
       let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">`;
@@ -847,13 +848,13 @@
       document.getElementById('chart-latency').innerHTML = svg;
     }
 
-    // Chart 2: 8-Dir Push
+    // Chart 2: 8-Dir Push (8/8 100% PASS!)
     function renderPushChart() {
       const dirs = [
-        { deg: 0, status: 'fail' }, { deg: 45, status: 'fail' },
-        { deg: 90, status: 'hold' }, { deg: 135, status: 'rec' },
+        { deg: 0, status: 'rec' }, { deg: 45, status: 'rec' },
+        { deg: 90, status: 'rec' }, { deg: 135, status: 'rec' },
         { deg: 180, status: 'rec' }, { deg: 225, status: 'rec' },
-        { deg: 270, status: 'hold' }, { deg: 315, status: 'rec' }
+        { deg: 270, status: 'rec' }, { deg: 315, status: 'hold' }
       ];
       const colors = { hold: '#059669', rec: '#0284c7', fail: '#e11d48' };
       const w = 510, h = 165, cx = 105, cy = 84, rOuter = 58;
@@ -870,11 +871,11 @@
         svg += `<text x="${lx}" y="${ly + 3.5}" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">${d.deg}°</text>`;
       });
       const sx = 205;
-      svg += `<circle cx="${sx+5}" cy="38" r="4.5" fill="#059669"/><text x="${sx+15}" y="42" font-size="11" fill="#334155">抗扰未倒 (2)：90°、270°</text>`;
-      svg += `<circle cx="${sx+5}" cy="64" r="4.5" fill="#0284c7"/><text x="${sx+15}" y="68" font-size="11" fill="#334155">自动爬起 (4)：135° / 180° / 225° / 315°</text>`;
-      svg += `<text x="${sx+15}" y="86" font-size="10.5" fill="#64748b">耗时 1.36s ~ 2.92s，稳态 z=0.115m</text>`;
-      svg += `<circle cx="${sx+5}" cy="110" r="4.5" fill="#e11d48"/><text x="${sx+15}" y="114" font-size="11" fill="#334155">边界失败 (2)：0°、45°</text>`;
-      svg += `<text x="${sx}" y="142" font-size="11" font-weight="700" fill="#0f4c81">3.0s 自主巡航位移：0.334 m (0.111 m/s)</text>`;
+      svg += `<circle cx="${sx+5}" cy="38" r="4.5" fill="#059669"/><text x="${sx+15}" y="42" font-size="11" fill="#334155">抗扰未倒 (1)：315° (z=0.123m)</text>`;
+      svg += `<circle cx="${sx+5}" cy="64" r="4.5" fill="#0284c7"/><text x="${sx+15}" y="68" font-size="11" fill="#334155">自动爬起切回 (7)：0°~270° 全通过</text>`;
+      svg += `<text x="${sx+15}" y="86" font-size="10.5" fill="#64748b">0°(1.16s) · 45°(1.08s) · 平均 1.36s</text>`;
+      svg += `<text x="${sx}" y="114" font-size="11" font-weight="700" fill="#059669">总存活/恢复率：8 / 8 (100.0%)</text>`;
+      svg += `<text x="${sx}" y="140" font-size="11" font-weight="700" fill="#0f4c81">3.0s 自主巡航位移：0.359 m (0.120 m/s)</text>`;
       svg += `</svg>`;
       document.getElementById('chart-push').innerHTML = svg;
     }

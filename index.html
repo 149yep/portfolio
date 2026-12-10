@@ -737,31 +737,28 @@
           </tbody>
         </table>
 
-        <!-- 3 Structured Engineering Analysis Blocks -->
-        <div style="display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px;">
+        <!-- 3 Concise Summary Cards -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px;">
 
-          <!-- Block 1: GMM vs DP -->
-          <div class="card" style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #059669; font-size:13px; color:var(--ink-secondary); line-height:1.65;">
-            <div style="font-size:14px; font-weight:800; color:#065f46; margin-bottom:6px;">一、Visual BC-GMM（52%） vs Visual BC-DP（92%，+40%）对照分析</div>
-            • <strong>为什么 Visual BC-GMM 只有 52%？</strong> 高维双视角 RGB 特征含帧间视觉噪声，单步独立预测缺乏时序一致性，且固定 5 分量参数化高斯难以精细刻画复杂 7D 动作流形；接近与释放阶段的微小误差经逐帧闭环迅速放大为<strong>累积误差（Compounding Error）</strong>与高频抖动。<br/>
-            • <strong>Visual BC-DP 改进了什么？</strong> 严格控制变量——复用完全相同的冻结 <code>ResNet18 + SpatialSoftmax</code> 137D 编码器，仅将单步 GMM 头替换为 <strong>1D Conditional U-Net + Cosine DDPM（100 步训练 / 16 步 DDIM 推理）+ EMA</strong>，一次预测未来 16 步动作序列并滚动执行前 <code>Ta=4</code> 步。<br/>
-            • <strong>为什么能提升 +40%（达 92%）？</strong> ① <strong>动作块（Action Chunking）</strong>在时间维度天然强制轨迹平滑，将约 160 步长视野决策压缩为 ~28 次块级决策，大幅削减累积误差；② <strong>迭代去噪</strong>对高维连续多模态分布表达远强于固定分量 GMM，成功平均步数同步从 <code>163.2</code> 步压缩至 <code>112.3</code> 步。
+          <div class="card" style="background:#f0fdf4; border:1px solid #bbf7d0; border-top:3px solid #059669; font-size:12.5px; color:var(--ink-secondary); line-height:1.6;">
+            <div style="font-size:13.5px; font-weight:800; color:#065f46; margin-bottom:6px;">1. GMM (52%) vs DP (92%)</div>
+            • <strong>瓶颈</strong>：视觉噪声下单步预测累积误差大。<br/>
+            • <strong>改进</strong>：同冻结 137D 特征，换 1D U-Net 扩散动作块（<code>Ta=4</code>）。<br/>
+            • <strong>收益</strong>：动作块平滑轨迹，成功率 <strong>+40%</strong>，步数 <code>163→112</code>。
           </div>
 
-          <!-- Block 2: Native SAC Collapse -> RLPD-SAC vs PPO -->
-          <div class="card" style="background:#eef2ff; border:1px solid #c7d2fe; border-left:4px solid #4f46e5; font-size:13px; color:var(--ink-secondary); line-height:1.65;">
-            <div style="font-size:14px; font-weight:800; color:#3730a3; margin-bottom:6px;">二、原生 SAC 塌陷归因重构 → Visual RLPD-SAC（88%） vs Visual PPO（70%）</div>
-            • <strong>原生 SAC 为什么塌陷（52% → 0%）及如何定位？</strong> 通过诊断脚本监控 Q 值分布、Actor 梯度与 Buffer 占比，定位三大根因：① 双 MLP Critic 在 137D 视觉 OOD 动作上严重高估 Q 值；② 0/1 稀疏奖励下 Target Q 含 <code>-α·log π</code> 引发熵项负漂移；③ 早期低质量在线样本迅速稀释专家数据，冷启动 Critic 梯度直接把 BC 策略训崩。<br/>
-            • <strong>如何改进？</strong> 按 RLPD 做 5 项重构（详见下表）：5-Critic LayerNorm 集成 + <code>backup_entropy=False</code> + 1,500 步 MC+TD 预热 Critic + 50/50 专家/在线对称采样 + UTD=2 与 BC 锚点（<code>bc_weight=2.0</code>），15k 步单调攀升至 <strong>88.0%（+36%，95% CI [+24%, +50%]）</strong> 且全程零回落。<br/>
-            • <strong>为什么 RLPD-SAC 优于 PPO &amp; 各自优势？</strong> 同 15k 步预算下，PPO（On-policy）更新后必须丢弃旧轨迹、<strong>无法复用 180 条离线视觉专家演示</strong>，样本效率受限（70%）；RLPD-SAC 借 50/50 专家池 + UTD=2 显著领先（88%）。<strong>工程选型</strong>：交互昂贵、有少量专家演示选 <strong>RLPD-SAC</strong>（高样本效率与上限）；大规模 GPU 并行仿真（如项目一 Isaac Lab 2,048 环境）或无专家数据、追求极致稳健选 <strong>PPO</strong>。
+          <div class="card" style="background:#eef2ff; border:1px solid #c7d2fe; border-top:3px solid #4f46e5; font-size:12.5px; color:var(--ink-secondary); line-height:1.6;">
+            <div style="font-size:13.5px; font-weight:800; color:#3730a3; margin-bottom:6px;">2. SAC 重构 (88%) vs PPO (70%)</div>
+            • <strong>定位</strong>：原生 SAC 因 OOD 高估、熵负漂移、专家稀释塌陷至 0%。<br/>
+            • <strong>改进</strong>：5-Critic + 关熵备份 + 预热 + 50/50 专家池 + BC 锚点。<br/>
+            • <strong>对比</strong>：小预算有演示选 <strong>RLPD-SAC</strong>（88%）；大并行/稳健优先选 <strong>PPO</strong>（70%）。
           </div>
 
-          <!-- Block 3: Tactile Integration, Debugging, and Root-Cause Analysis -->
-          <div class="card" style="background:#fdf2f8; border:1px solid #fbcfe8; border-left:4px solid #db2777; font-size:13px; color:var(--ink-secondary); line-height:1.65;">
-            <div style="font-size:14px; font-weight:800; color:#9d174d; margin-bottom:6px;">三、双指尖 6D 触觉引入、工程排雷与失效根因定位</div>
-            • <strong>如何引入与前置工作：</strong> ① 基于 MuJoCo <code>mj_contactForce</code> 提取左右指垫（<code>finger1/2_pad_collision</code>）实时 6D 三维力 <code>[Fn_L, Ft_L, Fn_R, Ft_R, slip_L, slip_R]</code>（滑移比 <code>Ft/(Fn+ε)</code> 对应库仑摩擦锥）；② 构造视觉不可见的<strong>摩擦（0.18~1.20）+ 质量（16g~250g）双随机化</strong>压力测试，并排查修复 MuJoCo 三项底层坑（设 <code>Can_g0</code> <code>geom_priority=1</code> 防止被指垫 2.0 摩擦覆盖、<code>reset()</code> 后重绑 <code>sim</code>、<code>mj_setConst</code> 前后备份恢复 <code>qpos/qvel</code>，验证 <code>Ft/Fn</code> 精确锁定在 <code>μ</code> 上）。<br/>
-            • <strong>融合中遇到的问题与解决：</strong> ① 仅 Critic 引入触觉使预热解释方差 EV 从 <code>0.652 → 0.861</code>（loss 减半），但引发 Actor/Critic <strong>观测不对称失配</strong>导致后期回落 → 改为双端零初始化触觉残差 Actor；② 未接触物体（<code>tac=0</code>）时 <code>LayerNorm(Linear(0))</code> 偏置泄漏污染自由空间接近（3k 步掉 0%）→ 加物理 <strong>Contact Gate</strong> <code>I(Fn_L+Fn_R &gt; 1e-4)</code> 硬隔离自由空间；③ 对比同轨迹 <code>sim.forward()</code> 与真实 <code>env.step()</code>，发现无 <code>ctrl</code> 静态重放接触力畸变 <strong>2~2.5×</strong> → 改用无渲染 <code>env.step()</code> 重放 180 条专家演示。<br/>
-            • <strong>触觉最终未能反超纯视觉的根因定位：</strong> 通过实测接触力与 Critic <code>q_pi</code> 曲线定位两大物理与数据本质：① <strong>刚体满力夹持裕量过大</strong>——Franka 二值夹爪（<code>-1/+1</code>）实测法向力 <code>Fn≈30~90N</code> 且无易碎上限，即便最滑最重工况（<code>μ=0.18, 250g</code>）最大静摩擦力 <code>2μFn≈10.8N ≫ mg=2.45N</code>，纯视觉靠无脑满力夹紧仍达 <strong>82%</strong>；② <strong>离线-在线触觉域偏移</strong>——180 条专家演示全采自固定 <code>16g/μ=0.95</code> 轻罐，在线池含 <code>250g</code> 重罐，5-Critic 靠触觉特征区分双池压低在线 Q 值（<code>q_pi: 0.30 vs 0.42</code>）。<strong>结论</strong>：触觉的不可替代收益在于<strong>易碎品连续力控 / 精密插拔</strong>，且离线-在线学习必须依赖<strong>同步多样化视触觉数采</strong>。
+          <div class="card" style="background:#fdf2f8; border:1px solid #fbcfe8; border-top:3px solid #db2777; font-size:12.5px; color:var(--ink-secondary); line-height:1.6;">
+            <div style="font-size:13.5px; font-weight:800; color:#9d174d; margin-bottom:6px;">3. 6D 触觉引入与归因</div>
+            • <strong>实现</strong>：<code>mj_contactForce</code> 提指尖 <code>Fn/Ft/滑移比</code> + 摩擦质量随机化。<br/>
+            • <strong>排雷</strong>：EV <code>0.65→0.86</code>；加 <strong>Contact Gate</strong> 消偏置泄漏；<code>env.step</code> 重放去伪力。<br/>
+            • <strong>归因</strong>：刚体满力夹持裕量大（<code>Fn≈30~90N</code>）+ 离线/在线物理域偏移，触觉须用于力控/插拔与同步数采。
           </div>
 
         </div>

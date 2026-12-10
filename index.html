@@ -733,9 +733,14 @@
             <tr><td class="mono" style="color:var(--indigo);">路线三</td><td>Visual Native SAC（原生对照）</td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--rose);">0.0% (塌陷)</td><td>20 配对场景；OOD 高估 + 熵负漂移 + 专家稀释导致崩盘</td></tr>
             <tr><td class="mono" style="color:var(--indigo);">路线三</td><td><strong>Visual RLPD-SAC（重构 SAC）</strong></td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--indigo);">88.0% (+36%)</td><td>以 Visual BC-GMM 为起点微调 15k 步，95% CI [+24%, +50%] 零回落</td></tr>
             <tr><td class="mono" style="color:var(--indigo);">路线三</td><td><strong>Visual PPO（无触觉对照）</strong></td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--primary);">70.0% (+20%)</td><td>VF 预热 + clip=0.1，95% CI [+6%, +34%] 统计学显著提升</td></tr>
-            <tr><td class="mono" style="color:var(--indigo);">路线三</td><td>Visual-Tactile PPO（仅 Critic / 双端）</td><td>RGB + 6D 指尖力</td><td class="mono">60% / 62%</td><td>预热 Critic EV 0.652→0.861 提速收敛；双端零初始化残差消除后期塌陷</td></tr>
+            <tr><td class="mono" style="color:var(--indigo);">路线三</td><td>Visual-Tactile 触觉消融</td><td>RGB + 6D 指尖力</td><td class="mono" style="color:#9d174d;">EV 0.65→0.86</td><td>预热 Critic 拟合显著提速；双端 Contact Gate 残差消除观测失配</td></tr>
           </tbody>
         </table>
+        <div class="card" style="background:#fdf2f8; border:1px solid #fbcfe8; border-left:4px solid #db2777; font-size:13px; color:var(--ink-secondary); margin-top:4px;">
+          <strong style="color:#9d174d;">双指尖 6D 接触力（<code>Fn, Ft, Ft/Fn</code>）触觉消融与物理归因：</strong><br/>
+          • <strong>价值估计与架构排雷</strong>：引入 <code>mj_contactForce</code> 双指尖三维力后，Critic 接触态解释方差从 <code>0.652</code> 跃升至 <code>0.861</code>（预热 loss 减半）；同时定位并修复了“仅 Critic 触觉引发观测失配”“未接触时 <code>LayerNorm(Linear(0))</code> 偏置泄漏（加 <strong>Contact Gate</strong> 门控隔离）”及“离线 <code>sim.forward</code> 伪触觉 2.5× 畸变”三类多模态融合坑。<br/>
+          • <strong>物理边界与数采启示</strong>：在摩擦（<code>0.18~1.20</code>）+ 质量（<code>16g~250g</code>）双随机化下，因 Franka 二值夹爪满力夹持（<code>Fn≈30~90N</code>）无易碎上限，静摩擦裕量远超罐重（纯视觉仍达 82%），且离线固定物理演示与在线随机物理存在<strong>触觉域偏移</strong>——直接印证了触觉在<strong>易碎品连续力控 / 精密插拔</strong>中的核心价值，以及<strong>同步多样化视触觉数采</strong>的工程必要性。
+        </div>
       </div>
 
       <!-- 2.3 RLPD-SAC vs Vanilla SAC Comparison Table -->

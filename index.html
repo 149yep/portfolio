@@ -648,13 +648,13 @@
         </div>
       </div>
 
-      <!-- 2.2 Pipeline + Imitation Learning Ablation -->
+      <!-- 2.2 Pipeline + 3 Technical Tracks -->
       <div class="card-white" style="margin-bottom: 18px;">
-        <h3>两条技术支线：低维状态（Low-Dim） vs 双视角视觉闭环（Vision RGB）</h3>
+        <h3>三条并行技术路线：低维模仿学习 · 视觉离线架构升级 · 视觉在线 RL 微调与触觉对照</h3>
 
-        <!-- Track A -->
+        <!-- Track 1 -->
         <div style="margin-top: 12px; margin-bottom: 14px;">
-          <div style="font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">路线一 · 低维状态模仿学习基线（23D 状态，100 组随机场景）</div>
+          <div style="font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">路线一 · 低维状态模仿学习（23D 仿真状态 · 100 组随机场景）</div>
           <div style="display: grid; grid-template-columns: 1fr auto 1.25fr auto 1.35fr; align-items: center; gap: 10px;">
             <div style="background:#f0f9ff; border:1.5px solid #0ea5e9; border-radius:10px; padding:12px 14px;">
               <div style="font-size:14px; font-weight:800; color:#0f4c81;">200 条 PH 遥操作</div>
@@ -662,8 +662,8 @@
             </div>
             <div style="font-size:18px; font-weight:800; color:#0f4c81;">→</div>
             <div style="background:#ecfdf5; border:1.5px solid #059669; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#065f46;">多模态混合高斯（GMM）</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">BC-GMM 90% · 解决多解平均化</div>
+              <div style="font-size:14px; font-weight:800; color:#065f46;">多模态混合高斯（BC-GMM）</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">90% · 解决人类多解平均化</div>
             </div>
             <div style="font-size:18px; font-weight:800; color:#0f4c81;">→</div>
             <div style="background:#ecfdf5; border:1.5px solid #059669; border-radius:10px; padding:12px 14px;">
@@ -673,40 +673,67 @@
           </div>
         </div>
 
-        <!-- Track B -->
-        <div>
-          <div style="font-size: 13px; font-weight: 800; color: var(--indigo); margin-bottom: 8px;">路线二 · 双视角视觉闭环全演进（同冻结 ResNet18 特征 · 50 组独立未见场景 seed=70000）</div>
+        <!-- Track 2 -->
+        <div style="margin-bottom: 14px;">
+          <div style="font-size: 13px; font-weight: 800; color: var(--emerald); margin-bottom: 8px;">路线二 · 高维视觉离线架构升级（同冻结 ResNet18+SpatialSoftmax 137D 特征 · 50 组未见场景）</div>
           <div style="display: grid; grid-template-columns: 1fr auto 1.25fr auto 1.35fr; align-items: center; gap: 10px;">
             <div style="background:#eef2ff; border:1.5px solid #4f46e5; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#3730a3;">Visual BC-GMM vs BC-DP</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">单步 GMM 52% → 扩散动作块 92%</div>
+              <div style="font-size:14px; font-weight:800; color:#3730a3;">Visual BC-GMM（单步基线）</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">52.0% · 视觉噪声下易累积误差</div>
+            </div>
+            <div style="font-size:18px; font-weight:800; color:#059669;">→</div>
+            <div style="background:#ecfdf5; border:1.5px solid #059669; border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:800; color:#065f46;">更换动作头（零环境交互）</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">复用冻结视觉编码器 · 从头训 1D U-Net</div>
+            </div>
+            <div style="font-size:18px; font-weight:800; color:#059669;">→</div>
+            <div style="background:#ecfdf5; border:1.5px solid #059669; border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:800; color:#065f46;">Visual BC-DP（Diffusion Policy）</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">92.0% (+40%) · Ta=4 动作块 112.3 步</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track 3 -->
+        <div>
+          <div style="font-size: 13px; font-weight: 800; color: var(--indigo); margin-bottom: 8px;">路线三 · 轻量视觉策略在线 RL 微调 + 双指尖触觉对照（以 Visual BC-GMM 52% 为起点 · 15k 步预算）</div>
+          <div style="display: grid; grid-template-columns: 1fr auto 1.25fr auto 1.35fr; align-items: center; gap: 10px;">
+            <div style="background:#fff1f2; border:1.5px solid #e11d48; border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:800; color:#9f1239;">原生视觉 SAC 诊断</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">52% → 0.0% 塌陷 · 定位三大根因</div>
             </div>
             <div style="font-size:18px; font-weight:800; color:#4f46e5;">→</div>
-            <div style="background:#fffbeb; border:1.5px solid #d97706; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#92400e;">在线 RL 微调（SAC 重构 vs PPO）</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">原生 SAC 0% → RLPD-SAC 88% / PPO 70%</div>
+            <div style="background:#eef2ff; border:1.5px solid #4f46e5; border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:800; color:#3730a3;">Visual RLPD-SAC vs Visual PPO</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">RLPD-SAC 88% (+36%) · PPO 70% (+20%)</div>
             </div>
             <div style="font-size:18px; font-weight:800; color:#4f46e5;">→</div>
             <div style="background:#fdf2f8; border:1.5px solid #db2777; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#9d174d;">双指尖 3D 接触力触觉对照</div>
+              <div style="font-size:14px; font-weight:800; color:#9d174d;">双指尖 6D 接触力触觉对照</div>
               <div style="font-size:12.5px; color:#334155; margin-top:3px;">Critic EV 0.65→0.86 · 双端残差消塌陷</div>
             </div>
           </div>
         </div>
+
+        <!-- Explicit Trade-off Explanation -->
+        <div class="card left-indigo" style="margin-top: 14px; font-size: 13px; color: var(--ink-secondary);">
+          <strong>为什么路线二（Visual BC-DP）离线已达 92%，还要做路线三（在线 RL 微调 + 触觉）？</strong><br/>
+          路线二与路线三是解决“单步视觉 BC 仅 52%”的<strong>两种互补工程范式</strong>：路线二靠 16 步 DDIM 去噪动作块零交互提上限，但推理延迟更高且能力锁死在离线演示分布内；路线三<strong>保留单步毫秒级轻量策略</strong>，靠在线交互（RLPD-SAC 提至 88%）突破演示分布瓶颈，并通过双指尖 6D 接触力消融验证触觉对价值估计与接触稳定性的作用。
+        </div>
       </div>
 
       <div class="card-white" style="margin-bottom: 18px;">
-        <h3>路线一 &amp; 路线二完整消融对比（视觉路线全为同 50 组独立未见场景 seed=70000）</h3>
+        <h3>三条路线完整消融对比（路线二 &amp; 路线三全为同 50 组独立未见场景 seed=70000）</h3>
         <table class="data-table" style="margin-bottom: 12px;">
-          <thead><tr><th>策略结构</th><th>输入模态</th><th>评测规模</th><th>成功率</th><th>关键结论</th></tr></thead>
+          <thead><tr><th>所属路线</th><th>策略结构</th><th>输入模态</th><th>成功率</th><th>关键结论</th></tr></thead>
           <tbody>
-            <tr><td>BC-GMM / BC-RNN-GMM</td><td>低维状态 (23D)</td><td class="mono">100 随机</td><td class="mono" style="color:var(--primary);">90% / 91%</td><td>低维下显式多模态 + 时序记忆已近饱和</td></tr>
-            <tr><td><strong>Visual BC-GMM（视觉基线）</strong></td><td>双视角 RGB (137D)</td><td class="mono">50 独立未见</td><td class="mono">52.0%</td><td>ResNet18 + SpatialSoftmax 单步策略，高维噪声下易累积误差</td></tr>
-            <tr><td><strong>Visual BC-DP（Diffusion Policy）</strong></td><td>双视角 RGB (137D)</td><td class="mono">50 独立未见</td><td class="mono" style="color:var(--emerald);">92.0% (+40%)</td><td>同冻结视觉特征换 1D U-Net 扩散动作块（Ta=4, 112.3 步）大幅超越 GMM</td></tr>
-            <tr><td>Visual Native SAC（原生对照）</td><td>双视角 RGB (137D)</td><td class="mono">20 配对未见</td><td class="mono" style="color:var(--rose);">0.0% (塌陷)</td><td>OOD Critic 高估 + 熵负漂移 + 专家稀释导致崩盘</td></tr>
-            <tr><td><strong>Visual RLPD-SAC（重构 SAC）</strong></td><td>双视角 RGB (137D)</td><td class="mono">50 独立未见</td><td class="mono" style="color:var(--indigo);">88.0% (+36%)</td><td>5-Critic + 50/50 专家视觉池 + BC 锚点，95% CI [+24%, +50%] 零回落</td></tr>
-            <tr><td><strong>Visual PPO（无触觉对照）</strong></td><td>双视角 RGB (137D)</td><td class="mono">50 独立未见</td><td class="mono" style="color:var(--primary);">70.0% (+20%)</td><td>VF 预热 + clip=0.1，95% CI [+6%, +34%] 统计学显著提升</td></tr>
-            <tr><td>Visual-Tactile PPO（仅 Critic / 双端）</td><td>RGB + 6D 指尖力</td><td class="mono">50 独立未见</td><td class="mono">60% / 62%</td><td>预热 Critic EV 0.652→0.861 提速收敛；双端零初始化残差消除后期塌陷</td></tr>
+            <tr><td class="mono" style="color:var(--primary);">路线一</td><td>BC-GMM / BC-RNN-GMM</td><td>低维状态 (23D)</td><td class="mono" style="color:var(--primary);">90% / 91%</td><td>100 组随机场景；低维显式多模态 + 时序记忆已近饱和</td></tr>
+            <tr><td class="mono" style="color:var(--emerald);">路线二</td><td><strong>Visual BC-GMM（视觉基线）</strong></td><td>双视角 RGB (137D)</td><td class="mono">52.0%</td><td>ResNet18 + SpatialSoftmax 单步策略，高维噪声下易累积误差</td></tr>
+            <tr><td class="mono" style="color:var(--emerald);">路线二</td><td><strong>Visual BC-DP（离线扩散对照）</strong></td><td>同冻结 RGB (137D)</td><td class="mono" style="color:var(--emerald);">92.0% (+40%)</td><td>共享冻结视觉编码器，从头训 1D U-Net 动作块（Ta=4, 112.3 步）</td></tr>
+            <tr><td class="mono" style="color:var(--indigo);">路线三</td><td>Visual Native SAC（原生对照）</td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--rose);">0.0% (塌陷)</td><td>20 配对场景；OOD 高估 + 熵负漂移 + 专家稀释导致崩盘</td></tr>
+            <tr><td class="mono" style="color:var(--indigo);">路线三</td><td><strong>Visual RLPD-SAC（重构 SAC）</strong></td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--indigo);">88.0% (+36%)</td><td>以 Visual BC-GMM 为起点微调 15k 步，95% CI [+24%, +50%] 零回落</td></tr>
+            <tr><td class="mono" style="color:var(--indigo);">路线三</td><td><strong>Visual PPO（无触觉对照）</strong></td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--primary);">70.0% (+20%)</td><td>VF 预热 + clip=0.1，95% CI [+6%, +34%] 统计学显著提升</td></tr>
+            <tr><td class="mono" style="color:var(--indigo);">路线三</td><td>Visual-Tactile PPO（仅 Critic / 双端）</td><td>RGB + 6D 指尖力</td><td class="mono">60% / 62%</td><td>预热 Critic EV 0.652→0.861 提速收敛；双端零初始化残差消除后期塌陷</td></tr>
           </tbody>
         </table>
       </div>
@@ -757,21 +784,21 @@
       <div class="grid-8-12">
         <div class="card-white" style="display:flex; flex-direction:column; justify-content:space-between;">
           <div>
-            <h3>50 组独立未见视觉场景配对评测（同 Visual BC-GMM 起点）</h3>
+            <h3>50 组独立未见视觉场景对照（同冻结 137D 视觉特征）</h3>
             <table class="data-table" style="margin-top:8px;">
-              <thead><tr><th>方法（15k 步预算）</th><th>成功率</th><th>95% 置信区间</th></tr></thead>
+              <thead><tr><th>方法与范式</th><th>成功率</th><th>95% CI / 步数</th></tr></thead>
               <tbody>
-                <tr><td>Visual BC-GMM 基线</td><td class="mono">52.0%</td><td class="mono">—</td></tr>
-                <tr><td>Visual PPO (无触觉最优)</td><td class="mono" style="color:var(--primary);">70.0% (+20%)</td><td class="mono">[+6%, +34%]</td></tr>
-                <tr><td><strong>Visual RLPD-SAC (15k 终测)</strong></td><td class="mono" style="color:var(--indigo);">88.0% (+36%)</td><td class="mono">[+24%, +50%]</td></tr>
-                <tr><td><strong>Visual BC-DP (Ta=4 离线)</strong></td><td class="mono" style="color:var(--emerald);">92.0% (+40%)</td><td class="mono">112.3 步</td></tr>
+                <tr><td>Visual BC-GMM（单步基线）</td><td class="mono">52.0%</td><td class="mono">163.2 步</td></tr>
+                <tr><td>Visual PPO（路线三 · 在线微调）</td><td class="mono" style="color:var(--primary);">70.0% (+20%)</td><td class="mono">[+6%, +34%]</td></tr>
+                <tr><td><strong>Visual RLPD-SAC（路线三 · 在线微调）</strong></td><td class="mono" style="color:var(--indigo);">88.0% (+36%)</td><td class="mono">[+24%, +50%]</td></tr>
+                <tr><td><strong>Visual BC-DP（路线二 · 离线扩散）</strong></td><td class="mono" style="color:var(--emerald);">92.0% (+40%)</td><td class="mono">112.3 步</td></tr>
               </tbody>
             </table>
           </div>
           <div class="card left-indigo" style="margin-top:14px; font-size:13px; color:var(--ink-secondary);">
             <strong>实验结论：</strong><br/>
-            • <strong>离线架构升级</strong>：同冻结视觉特征下，Diffusion Policy（<code>Ta=4</code>）靠 16 步动作块去噪直接把单步 Visual BC-GMM 从 52% 拉到 <strong>92%</strong>。<br/>
-            • <strong>在线 RL 微调</strong>：原生视觉 SAC 塌陷至 0%，按 RLPD 重构后单调飙升至 <strong>88%</strong>（+36%），稳压 Visual PPO（70%）且全程零回落。
+            • <strong>路线二（离线扩散）</strong>：共享冻结 137D 视觉编码器，从头训练 1D U-Net 扩散动作块（<code>Ta=4</code>），直接把单步 GMM 从 52% 拉到 <strong>92%</strong>。<br/>
+            • <strong>路线三（在线 RL）</strong>：以 Visual BC-GMM 权重为起点，原生 SAC 塌陷至 0%，重构 RLPD-SAC 单调飙升至 <strong>88%</strong>（+36%），稳压 PPO（70%）且全程零回落。
           </div>
         </div>
 

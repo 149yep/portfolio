@@ -732,7 +732,7 @@
             <tr><td class="mono" style="color:var(--emerald);">路线二</td><td><strong>Visual BC-DP（离线扩散对照）</strong></td><td>同冻结 RGB (137D)</td><td class="mono" style="color:var(--emerald);">92.0% (+40%)</td><td>共享冻结视觉编码器，从头训 1D U-Net 动作块（Ta=4, 112.3 步）</td></tr>
             <tr><td class="mono" style="color:var(--indigo);">路线三</td><td>Visual Native SAC（原生对照）</td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--rose);">0.0% (塌陷)</td><td>20 配对场景；OOD 高估 + 熵负漂移 + 专家稀释导致崩盘</td></tr>
             <tr><td class="mono" style="color:var(--indigo);">路线三</td><td><strong>Visual RLPD-SAC（重构 SAC）</strong></td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--indigo);">15k 末值 88.0%</td><td>较基线 +36%（95% CI [+24%, +50%]），15k 步单调上升零回落</td></tr>
-            <tr><td class="mono" style="color:var(--indigo);">路线三</td><td><strong>Visual PPO（无触觉对照）</strong></td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--primary);">峰值 70% / 末值 60%</td><td>约 12.3k 步达峰值 70%（+20%，CI [+6%, +34%]），15k 步回落至 60%</td></tr>
+            <tr><td class="mono" style="color:var(--indigo);">路线三</td><td><strong>Visual PPO（无触觉对照）</strong></td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--primary);">峰值 70% / 末值 60%</td><td>VF 预热 + clip=0.1；约 12.3k 步达峰值 70%（95% CI [+6%, +34%]），15k 步末值 60%</td></tr>
             <tr><td class="mono" style="color:var(--indigo);">路线三</td><td>Visual-Tactile 触觉消融</td><td>RGB + 6D 指尖力</td><td class="mono" style="color:#9d174d;">EV 0.65→0.86</td><td>预热 Critic 拟合显著提速；双端 Contact Gate 残差消除观测失配</td></tr>
           </tbody>
         </table>

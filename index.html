@@ -616,8 +616,8 @@
           <h2>Franka Panda 机械臂模仿学习、视觉 RL 微调与触觉对照实验</h2>
         </div>
         <div class="tags" style="margin:0;">
-          <span class="tag indigo">BC-RNN-GMM 91% · Diffusion 86%</span>
-          <span class="tag green">Visual PPO 50%→70% (95% CI 显著)</span>
+          <span class="tag indigo">Visual BC-DP 92% (vs GMM 52%)</span>
+          <span class="tag green">Visual RLPD-SAC 52%→88% (+36%)</span>
         </div>
       </div>
 
@@ -654,7 +654,7 @@
 
         <!-- Track A -->
         <div style="margin-top: 12px; margin-bottom: 14px;">
-          <div style="font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">路线一 · 低维状态模仿学习范式对比（GMM vs RNN vs Diffusion Policy，100 组未见场景）</div>
+          <div style="font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">路线一 · 低维状态模仿学习基线（23D 状态，100 组随机场景）</div>
           <div style="display: grid; grid-template-columns: 1fr auto 1.25fr auto 1.35fr; align-items: center; gap: 10px;">
             <div style="background:#f0f9ff; border:1.5px solid #0ea5e9; border-radius:10px; padding:12px 14px;">
               <div style="font-size:14px; font-weight:800; color:#0f4c81;">200 条 PH 遥操作</div>
@@ -662,50 +662,51 @@
             </div>
             <div style="font-size:18px; font-weight:800; color:#0f4c81;">→</div>
             <div style="background:#ecfdf5; border:1.5px solid #059669; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#065f46;">混合高斯多模态（GMM / RNN）</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">BC-GMM 90% / BC-RNN-GMM 91%</div>
+              <div style="font-size:14px; font-weight:800; color:#065f46;">多模态混合高斯（GMM）</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">BC-GMM 90% · 解决多解平均化</div>
             </div>
             <div style="font-size:18px; font-weight:800; color:#0f4c81;">→</div>
-            <div style="background:#fffbeb; border:1.5px solid #d97706; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#92400e;">Diffusion Policy（1D U-Net + DDIM）</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">执行窗 Ta=8 (73%) → Ta=4 (86%, +13%)</div>
+            <div style="background:#ecfdf5; border:1.5px solid #059669; border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:800; color:#065f46;">时序记忆（BC-RNN-GMM）</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">91% · LSTM 区分抓取各子阶段</div>
             </div>
           </div>
         </div>
 
         <!-- Track B -->
         <div>
-          <div style="font-size: 13px; font-weight: 800; color: var(--indigo); margin-bottom: 8px;">路线二 · 双视角视觉 BC 闭环微调与触觉对照（50 组独立未见场景 seed=70000）</div>
+          <div style="font-size: 13px; font-weight: 800; color: var(--indigo); margin-bottom: 8px;">路线二 · 双视角视觉闭环全演进（同冻结 ResNet18 特征 · 50 组独立未见场景 seed=70000）</div>
           <div style="display: grid; grid-template-columns: 1fr auto 1.25fr auto 1.35fr; align-items: center; gap: 10px;">
             <div style="background:#eef2ff; border:1.5px solid #4f46e5; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#3730a3;">双视角视觉 BC-GMM 基线</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">ResNet18 + SpatialSoftmax · 50.0%</div>
+              <div style="font-size:14px; font-weight:800; color:#3730a3;">Visual BC-GMM vs BC-DP</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">单步 GMM 52% → 扩散动作块 92%</div>
             </div>
             <div style="font-size:18px; font-weight:800; color:#4f46e5;">→</div>
-            <div style="background:#eef2ff; border:1.5px solid #4f46e5; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#3730a3;">在线 RL 微调（SAC 归因 vs PPO）</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">Visual PPO 50%→70% (CI [+6%, +34%])</div>
+            <div style="background:#fffbeb; border:1.5px solid #d97706; border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:800; color:#92400e;">在线 RL 微调（SAC 重构 vs PPO）</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">原生 SAC 0% → RLPD-SAC 88% / PPO 70%</div>
             </div>
             <div style="font-size:18px; font-weight:800; color:#4f46e5;">→</div>
             <div style="background:#fdf2f8; border:1.5px solid #db2777; border-radius:10px; padding:12px 14px;">
-              <div style="font-size:14px; font-weight:800; color:#9d174d;">引入双指尖 3D 接触力对照</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">Critic EV: 0.65→0.86 · 揭示信息不对称</div>
+              <div style="font-size:14px; font-weight:800; color:#9d174d;">双指尖 3D 接触力触觉对照</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">Critic EV 0.65→0.86 · 双端残差消塌陷</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="card-white" style="margin-bottom: 18px;">
-        <h3>路线一 &amp; 路线二核心消融对比</h3>
+        <h3>路线一 &amp; 路线二完整消融对比（视觉路线全为同 50 组独立未见场景 seed=70000）</h3>
         <table class="data-table" style="margin-bottom: 12px;">
           <thead><tr><th>策略结构</th><th>输入模态</th><th>评测规模</th><th>成功率</th><th>关键结论</th></tr></thead>
           <tbody>
-            <tr><td>BC-GMM（单帧）</td><td>低维状态</td><td class="mono">100 随机</td><td class="mono" style="color:var(--primary);">90%</td><td>混合高斯显式建模多解，避免 MSE 平均化</td></tr>
-            <tr><td><strong>BC-RNN-GMM（时序）</strong></td><td>低维状态</td><td class="mono">100 随机</td><td class="mono" style="color:var(--emerald);">91%</td><td>LSTM 隐状态区分接近/抓取/搬运/释放阶段</td></tr>
-            <tr><td><strong>Diffusion Policy (Ta=8 → Ta=4)</strong></td><td>低维状态</td><td class="mono">100 未见</td><td class="mono" style="color:var(--primary);">73% → 86%</td><td>同权重缩减开环执行窗 8→4 步，接触期纠偏 +13%</td></tr>
-            <tr><td><strong>Visual BC-GMM（基线）</strong></td><td>双视角 RGB</td><td class="mono">50 独立未见</td><td class="mono" style="color:var(--indigo);">50.0%</td><td>ResNet18 + SpatialSoftmax 保留 2D 关键点坐标</td></tr>
-            <tr><td><strong>Visual PPO 微调（无触觉对照）</strong></td><td>双视角 RGB</td><td class="mono">50 独立未见</td><td class="mono" style="color:var(--emerald);">70.0% (+20%)</td><td>VF 预热 + clip=0.1，95% CI [+6%, +34%] 显著提升</td></tr>
-            <tr><td><strong>Visual-Tactile PPO（仅 Critic 触觉）</strong></td><td>RGB + 6D 接触力</td><td class="mono">50 独立未见</td><td class="mono" style="color:var(--indigo);">60.0% (25景峰72%)</td><td>预热 Critic EV 0.652→0.861 提速收敛，Actor 缺触觉导致后期信息不对称</td></tr>
+            <tr><td>BC-GMM / BC-RNN-GMM</td><td>低维状态 (23D)</td><td class="mono">100 随机</td><td class="mono" style="color:var(--primary);">90% / 91%</td><td>低维下显式多模态 + 时序记忆已近饱和</td></tr>
+            <tr><td><strong>Visual BC-GMM（视觉基线）</strong></td><td>双视角 RGB (137D)</td><td class="mono">50 独立未见</td><td class="mono">52.0%</td><td>ResNet18 + SpatialSoftmax 单步策略，高维噪声下易累积误差</td></tr>
+            <tr><td><strong>Visual BC-DP（Diffusion Policy）</strong></td><td>双视角 RGB (137D)</td><td class="mono">50 独立未见</td><td class="mono" style="color:var(--emerald);">92.0% (+40%)</td><td>同冻结视觉特征换 1D U-Net 扩散动作块（Ta=4, 112.3 步）大幅超越 GMM</td></tr>
+            <tr><td>Visual Native SAC（原生对照）</td><td>双视角 RGB (137D)</td><td class="mono">20 配对未见</td><td class="mono" style="color:var(--rose);">0.0% (塌陷)</td><td>OOD Critic 高估 + 熵负漂移 + 专家稀释导致崩盘</td></tr>
+            <tr><td><strong>Visual RLPD-SAC（重构 SAC）</strong></td><td>双视角 RGB (137D)</td><td class="mono">50 独立未见</td><td class="mono" style="color:var(--indigo);">88.0% (+36%)</td><td>5-Critic + 50/50 专家视觉池 + BC 锚点，95% CI [+24%, +50%] 零回落</td></tr>
+            <tr><td><strong>Visual PPO（无触觉对照）</strong></td><td>双视角 RGB (137D)</td><td class="mono">50 独立未见</td><td class="mono" style="color:var(--primary);">70.0% (+20%)</td><td>VF 预热 + clip=0.1，95% CI [+6%, +34%] 统计学显著提升</td></tr>
+            <tr><td>Visual-Tactile PPO（仅 Critic / 双端）</td><td>RGB + 6D 指尖力</td><td class="mono">50 独立未见</td><td class="mono">60% / 62%</td><td>预热 Critic EV 0.652→0.861 提速收敛；双端零初始化残差消除后期塌陷</td></tr>
           </tbody>
         </table>
       </div>
@@ -752,36 +753,37 @@
         </table>
       </div>
 
-      <!-- 2.4 Interactive RLPD-SAC vs PPO Curve -->
+      <!-- 2.4 Interactive Visual RLPD-SAC vs Visual PPO Curve -->
       <div class="grid-8-12">
         <div class="card-white" style="display:flex; flex-direction:column; justify-content:space-between;">
           <div>
-            <h3>100 组未见场景配对评测（同基线 / 稀疏奖励 / 15k 步）</h3>
+            <h3>50 组独立未见视觉场景配对评测（同 Visual BC-GMM 起点）</h3>
             <table class="data-table" style="margin-top:8px;">
-              <thead><tr><th>方法</th><th>成功率</th><th>成功步数</th></tr></thead>
+              <thead><tr><th>方法（15k 步预算）</th><th>成功率</th><th>95% 置信区间</th></tr></thead>
               <tbody>
-                <tr><td>BC Warmstart 基线</td><td class="mono">69%</td><td class="mono">130.4</td></tr>
-                <tr><td><strong>纯 RL PPO (Final 15k)</strong></td><td class="mono" style="color:var(--primary);">80% (+11%)</td><td class="mono" style="color:var(--emerald);">118.3 (-12.1)</td></tr>
-                <tr><td><strong>RLPD-SAC (Peak 10k)</strong></td><td class="mono" style="color:var(--indigo);">84% (+15%)</td><td class="mono">121.0 (-9.4)</td></tr>
+                <tr><td>Visual BC-GMM 基线</td><td class="mono">52.0%</td><td class="mono">—</td></tr>
+                <tr><td>Visual PPO (无触觉最优)</td><td class="mono" style="color:var(--primary);">70.0% (+20%)</td><td class="mono">[+6%, +34%]</td></tr>
+                <tr><td><strong>Visual RLPD-SAC (15k 终测)</strong></td><td class="mono" style="color:var(--indigo);">88.0% (+36%)</td><td class="mono">[+24%, +50%]</td></tr>
+                <tr><td><strong>Visual BC-DP (Ta=4 离线)</strong></td><td class="mono" style="color:var(--emerald);">92.0% (+40%)</td><td class="mono">112.3 步</td></tr>
               </tbody>
             </table>
           </div>
           <div class="card left-indigo" style="margin-top:14px; font-size:13px; color:var(--ink-secondary);">
             <strong>实验结论：</strong><br/>
-            • <strong>RLPD-SAC</strong> 样本效率高、峰值达 <strong>84%</strong>，但 12.5k 步后离策略高 UTD 更新易过优化回落，需配合验证集早停。<br/>
-            • <strong>PPO</strong>（<code>clip=0.1, KL≤0.02</code>）全程单调稳定无退化，终测 <strong>80%</strong>，且成功步数从 130.4 缩短至 <strong>118.3 步</strong>。
+            • <strong>离线架构升级</strong>：同冻结视觉特征下，Diffusion Policy（<code>Ta=4</code>）靠 16 步动作块去噪直接把单步 Visual BC-GMM 从 52% 拉到 <strong>92%</strong>。<br/>
+            • <strong>在线 RL 微调</strong>：原生视觉 SAC 塌陷至 0%，按 RLPD 重构后单调飙升至 <strong>88%</strong>（+36%），稳压 Visual PPO（70%）且全程零回落。
           </div>
         </div>
 
         <div class="card-white">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <h3 style="margin:0;" id="rl-chart-title">在线微调成功率曲线（每周期 50 幕 · 15k 步预算）</h3>
+            <h3 style="margin:0;" id="rl-chart-title">双视角视觉 RL 在线微调曲线（15k 步 · seed=70000）</h3>
             <div style="display:flex; align-items:center; gap:12px;">
-              <span style="font-size:12px; font-weight:600; color:#0f4c81;">● PPO</span>
-              <span style="font-size:12px; font-weight:600; color:#4f46e5;">● RLPD-SAC</span>
+              <span style="font-size:12px; font-weight:600; color:#4f46e5;">● Visual RLPD-SAC</span>
+              <span style="font-size:12px; font-weight:600; color:#0f4c81;">● Visual PPO</span>
               <div class="tab-group no-print" id="rl-chart-tabs">
-                <button class="tab-btn active" data-metric="sr">成功率</button>
-                <button class="tab-btn" data-metric="steps">成功步数</button>
+                <button class="tab-btn active" data-metric="visual">视觉微调 (50景)</button>
+                <button class="tab-btn" data-metric="lowdim">低维对照 (100景)</button>
               </div>
             </div>
           </div>
@@ -880,27 +882,31 @@
       document.getElementById('chart-push').innerHTML = svg;
     }
 
-    // Chart 3: RLPD-SAC vs PPO
-    const rlpdData = [
-      { step: 0, sr: 69, steps: 130.4 }, { step: 2500, sr: 74, steps: 121.4 },
-      { step: 5000, sr: 72, steps: 120.5 }, { step: 7500, sr: 72, steps: 118.6 },
-      { step: 10000, sr: 86, steps: 120.3 }, { step: 12500, sr: 78, steps: 118.0 },
-      { step: 15000, sr: 60, steps: 117.4 }
+    // Chart 3: Visual RLPD-SAC vs Visual PPO (default) + Low-dim toggle
+    const visRlpd = [
+      { step: 0, sr: 52 }, { step: 3000, sr: 76 }, { step: 6000, sr: 84 },
+      { step: 9000, sr: 84 }, { step: 12000, sr: 84 }, { step: 15000, sr: 88 }
     ];
-    const ppoData = [
-      { step: 0, sr: 69, steps: 130.4 }, { step: 2048, sr: 70, steps: 130.0 },
-      { step: 4096, sr: 82, steps: 122.8 }, { step: 6144, sr: 82, steps: 118.0 },
-      { step: 8192, sr: 88, steps: 119.1 }, { step: 10240, sr: 80, steps: 117.4 },
-      { step: 12288, sr: 84, steps: 119.5 }, { step: 14336, sr: 82, steps: 117.7 },
-      { step: 15000, sr: 80, steps: 116.4 }
+    const visPpo = [
+      { step: 0, sr: 50 }, { step: 3072, sr: 56 }, { step: 6144, sr: 56 },
+      { step: 9216, sr: 56 }, { step: 12288, sr: 70 }, { step: 15000, sr: 60 }
+    ];
+    const lowRlpd = [
+      { step: 0, sr: 69 }, { step: 2500, sr: 74 }, { step: 5000, sr: 72 },
+      { step: 7500, sr: 72 }, { step: 10000, sr: 86 }, { step: 12500, sr: 78 }, { step: 15000, sr: 60 }
+    ];
+    const lowPpo = [
+      { step: 0, sr: 69 }, { step: 2048, sr: 70 }, { step: 4096, sr: 82 },
+      { step: 6144, sr: 82 }, { step: 8192, sr: 88 }, { step: 10240, sr: 80 },
+      { step: 12288, sr: 84 }, { step: 14336, sr: 82 }, { step: 15000, sr: 80 }
     ];
 
-    function renderRLCurve(metric = 'sr') {
+    function renderRLCurve(mode = 'visual') {
       const w = 620, h = 258, padL = 48, padR = 24, padT = 22, padB = 32;
       const innerW = w - padL - padR, innerH = h - padT - padB;
-      const isSR = metric === 'sr';
-      const minY = isSR ? 50 : 110, maxY = isSR ? 95 : 135;
-      const ticks = isSR ? [50, 60, 70, 80, 90] : [110, 115, 120, 125, 130, 135];
+      const isVis = mode === 'visual';
+      const minY = isVis ? 40 : 50, maxY = 100;
+      const ticks = isVis ? [40, 50, 60, 70, 80, 90, 100] : [50, 60, 70, 80, 90, 100];
       const mapX = (s) => padL + (s / 15000) * innerW;
       const mapY = (v) => padT + innerH - ((v - minY) / (maxY - minY)) * innerH;
 
@@ -908,33 +914,35 @@
       ticks.forEach(t => {
         const y = mapY(t);
         svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
-        svg += `<text x="${padL - 8}" y="${y + 4}" font-size="10.5" fill="#64748b" text-anchor="end">${isSR ? t + '%' : t}</text>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" font-size="10.5" fill="#64748b" text-anchor="end">${t}%</text>`;
       });
       [0, 3000, 6000, 9000, 12000, 15000].forEach(s => {
         svg += `<text x="${mapX(s)}" y="${h - 8}" font-size="10.5" fill="#64748b" text-anchor="middle">${s === 0 ? '0' : (s/1000) + 'k'}</text>`;
       });
-      const by = mapY(isSR ? 69 : 130.4);
+      const baseVal = isVis ? 52 : 69;
+      const by = mapY(baseVal);
       svg += `<line x1="${padL}" y1="${by}" x2="${w - padR}" y2="${by}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="6,4"/>`;
-      svg += `<text x="${w - padR - 4}" y="${by - 5}" font-size="10" font-weight="700" fill="#64748b" text-anchor="end">BC 基线 (${isSR ? '69%' : '130.4'})</text>`;
+      svg += `<text x="${w - padR - 4}" y="${by + 13}" font-size="10" font-weight="700" fill="#64748b" text-anchor="end">${isVis ? 'Visual BC-GMM 基线 (52%)' : 'Low-Dim BC 基线 (69%)'}</text>`;
+
+      if (isVis) {
+        const dpy = mapY(92);
+        svg += `<line x1="${padL}" y1="${dpy}" x2="${w - padR}" y2="${dpy}" stroke="#059669" stroke-width="1.4" stroke-dasharray="5,4"/>`;
+        svg += `<text x="${w - padR - 4}" y="${dpy - 5}" font-size="10" font-weight="700" fill="#059669" text-anchor="end">Visual BC-DP 离线参考 (92%)</text>`;
+      }
 
       function drawSeries(arr, color) {
-        const pts = arr.map(d => `${mapX(d.step).toFixed(1)},${mapY(isSR ? d.sr : d.steps).toFixed(1)}`).join(' ');
+        const pts = arr.map(d => `${mapX(d.step).toFixed(1)},${mapY(d.sr).toFixed(1)}`).join(' ');
         svg += `<polyline fill="none" stroke="${color}" stroke-width="2.8" stroke-linejoin="round" points="${pts}"/>`;
         arr.forEach((d, idx) => {
-          const cx = mapX(d.step), cy = mapY(isSR ? d.sr : d.steps);
+          const cx = mapX(d.step), cy = mapY(d.sr);
           svg += `<circle cx="${cx}" cy="${cy}" r="4" fill="#fff" stroke="${color}" stroke-width="2.3"/>`;
-          if (idx === arr.length - 1 || (isSR && (d.sr === 88 || d.sr === 86))) {
-            svg += `<text x="${cx}" y="${cy - 10}" font-size="10.5" font-weight="700" fill="${color}" text-anchor="middle">${isSR ? d.sr + '%' : d.steps}</text>`;
+          if (idx === arr.length - 1 || d.sr === 70 || d.sr === 88 || d.sr === 86) {
+            svg += `<text x="${cx}" y="${cy - 9}" font-size="10.5" font-weight="700" fill="${color}" text-anchor="middle">${d.sr}%</text>`;
           }
         });
       }
-      drawSeries(rlpdData, '#4f46e5');
-      drawSeries(ppoData, '#0f4c81');
-      if (isSR) {
-        const px = mapX(10000), py = mapY(86);
-        svg += `<rect x="${px - 62}" y="${py + 12}" width="128" height="21" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>`;
-        svg += `<text x="${px + 2}" y="${py + 26}" font-size="10" font-weight="700" fill="#4f46e5" text-anchor="middle">100未见终测 84%</text>`;
-      }
+      drawSeries(isVis ? visRlpd : lowRlpd, '#4f46e5');
+      drawSeries(isVis ? visPpo : lowPpo, '#0f4c81');
       svg += `</svg>`;
       document.getElementById('chart-rl-curve').innerHTML = svg;
     }
@@ -944,16 +952,16 @@
         document.querySelectorAll('#rl-chart-tabs .tab-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const m = btn.dataset.metric;
-        document.getElementById('rl-chart-title').textContent = m === 'sr'
-          ? '在线微调成功率曲线（每周期 50 幕 · 15k 步预算）'
-          : '成功回合平均步数曲线（越低越快）';
+        document.getElementById('rl-chart-title').textContent = m === 'visual'
+          ? '双视角视觉 RL 在线微调曲线（15k 步 · seed=70000）'
+          : '低维状态 RL 在线微调对照曲线（15k 步 · 100 景）';
         renderRLCurve(m);
       });
     });
 
     renderLatencyChart();
     renderPushChart();
-    renderRLCurve('sr');
+    renderRLCurve('visual');
   </script>
 </body>
 </html>

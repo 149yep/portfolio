@@ -705,7 +705,7 @@
             <div style="font-size:18px; font-weight:800; color:#4f46e5;">→</div>
             <div style="background:#eef2ff; border:1.5px solid #4f46e5; border-radius:10px; padding:12px 14px;">
               <div style="font-size:14px; font-weight:800; color:#3730a3;">Visual RLPD-SAC vs Visual PPO</div>
-              <div style="font-size:12.5px; color:#334155; margin-top:3px;">RLPD-SAC 88% (+36%) · PPO 70% (+20%)</div>
+              <div style="font-size:12.5px; color:#334155; margin-top:3px;">RLPD-SAC 15k 88% · PPO 峰 70% / 末 60%</div>
             </div>
             <div style="font-size:18px; font-weight:800; color:#4f46e5;">→</div>
             <div style="background:#fdf2f8; border:1.5px solid #db2777; border-radius:10px; padding:12px 14px;">
@@ -731,8 +731,8 @@
             <tr><td class="mono" style="color:var(--emerald);">路线二</td><td><strong>Visual BC-GMM（视觉基线）</strong></td><td>双视角 RGB (137D)</td><td class="mono">52.0%</td><td>ResNet18 + SpatialSoftmax 单步策略，高维噪声下易累积误差</td></tr>
             <tr><td class="mono" style="color:var(--emerald);">路线二</td><td><strong>Visual BC-DP（离线扩散对照）</strong></td><td>同冻结 RGB (137D)</td><td class="mono" style="color:var(--emerald);">92.0% (+40%)</td><td>共享冻结视觉编码器，从头训 1D U-Net 动作块（Ta=4, 112.3 步）</td></tr>
             <tr><td class="mono" style="color:var(--indigo);">路线三</td><td>Visual Native SAC（原生对照）</td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--rose);">0.0% (塌陷)</td><td>20 配对场景；OOD 高估 + 熵负漂移 + 专家稀释导致崩盘</td></tr>
-            <tr><td class="mono" style="color:var(--indigo);">路线三</td><td><strong>Visual RLPD-SAC（重构 SAC）</strong></td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--indigo);">88.0% (+36%)</td><td>以 Visual BC-GMM 为起点微调 15k 步，95% CI [+24%, +50%] 零回落</td></tr>
-            <tr><td class="mono" style="color:var(--indigo);">路线三</td><td><strong>Visual PPO（无触觉对照）</strong></td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--primary);">70.0% (+20%)</td><td>VF 预热 + clip=0.1，95% CI [+6%, +34%] 统计学显著提升</td></tr>
+            <tr><td class="mono" style="color:var(--indigo);">路线三</td><td><strong>Visual RLPD-SAC（重构 SAC）</strong></td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--indigo);">15k 末值 88.0%</td><td>较基线 +36%（95% CI [+24%, +50%]），15k 步单调上升零回落</td></tr>
+            <tr><td class="mono" style="color:var(--indigo);">路线三</td><td><strong>Visual PPO（无触觉对照）</strong></td><td>双视角 RGB (137D)</td><td class="mono" style="color:var(--primary);">峰值 70% / 末值 60%</td><td>约 12.3k 步达峰值 70%（+20%，CI [+6%, +34%]），15k 步回落至 60%</td></tr>
             <tr><td class="mono" style="color:var(--indigo);">路线三</td><td>Visual-Tactile 触觉消融</td><td>RGB + 6D 指尖力</td><td class="mono" style="color:#9d174d;">EV 0.65→0.86</td><td>预热 Critic 拟合显著提速；双端 Contact Gate 残差消除观测失配</td></tr>
           </tbody>
         </table>
@@ -748,10 +748,10 @@
           </div>
 
           <div class="card" style="background:#eef2ff; border:1px solid #c7d2fe; border-top:3px solid #4f46e5; font-size:12.5px; color:var(--ink-secondary); line-height:1.6;">
-            <div style="font-size:13.5px; font-weight:800; color:#3730a3; margin-bottom:6px;">2. SAC 重构 (88%) vs PPO (70%)</div>
+            <div style="font-size:13.5px; font-weight:800; color:#3730a3; margin-bottom:6px;">2. SAC 重构 (15k 88%) vs PPO (峰70%/末60%)</div>
             • <strong>定位</strong>：原生 SAC 因 OOD 高估、熵负漂移、专家稀释塌陷至 0%。<br/>
             • <strong>改进</strong>：5-Critic + 关熵备份 + 预热 + 50/50 专家池 + BC 锚点。<br/>
-            • <strong>对比</strong>：小预算有演示选 <strong>RLPD-SAC</strong>（88%）；大并行/稳健优先选 <strong>PPO</strong>（70%）。
+            • <strong>对比</strong>：小预算有演示选 <strong>RLPD-SAC</strong>（15k 末值 88%）；大并行/稳健优先选 <strong>PPO</strong>（峰 70% / 末 60%）。
           </div>
 
           <div class="card" style="background:#fdf2f8; border:1px solid #fbcfe8; border-top:3px solid #db2777; font-size:12.5px; color:var(--ink-secondary); line-height:1.6;">
@@ -815,8 +815,8 @@
               <thead><tr><th>方法与范式</th><th>成功率</th><th>95% CI / 步数</th></tr></thead>
               <tbody>
                 <tr><td>Visual BC-GMM（单步基线）</td><td class="mono">52.0%</td><td class="mono">163.2 步</td></tr>
-                <tr><td>Visual PPO（路线三 · 在线微调）</td><td class="mono" style="color:var(--primary);">70.0% (+20%)</td><td class="mono">[+6%, +34%]</td></tr>
-                <tr><td><strong>Visual RLPD-SAC（路线三 · 在线微调）</strong></td><td class="mono" style="color:var(--indigo);">88.0% (+36%)</td><td class="mono">[+24%, +50%]</td></tr>
+                <tr><td>Visual PPO（路线三 · 在线微调）</td><td class="mono" style="color:var(--primary);">峰值 70% / 末值 60%</td><td class="mono">12.3k 峰 [+6%, +34%]</td></tr>
+                <tr><td><strong>Visual RLPD-SAC（路线三 · 在线微调）</strong></td><td class="mono" style="color:var(--indigo);">15k 末值 88.0%</td><td class="mono">[+24%, +50%]</td></tr>
                 <tr><td><strong>Visual BC-DP（路线二 · 离线扩散）</strong></td><td class="mono" style="color:var(--emerald);">92.0% (+40%)</td><td class="mono">112.3 步</td></tr>
               </tbody>
             </table>
@@ -824,7 +824,7 @@
           <div class="card left-indigo" style="margin-top:14px; font-size:13px; color:var(--ink-secondary);">
             <strong>实验结论：</strong><br/>
             • <strong>路线二（离线扩散）</strong>：共享冻结 137D 视觉编码器，从头训练 1D U-Net 扩散动作块（<code>Ta=4</code>），直接把单步 GMM 从 52% 拉到 <strong>92%</strong>。<br/>
-            • <strong>路线三（在线 RL）</strong>：以 Visual BC-GMM 权重为起点，原生 SAC 塌陷至 0%，重构 RLPD-SAC 单调飙升至 <strong>88%</strong>（+36%），稳压 PPO（70%）且全程零回落。
+            • <strong>路线三（在线 RL）</strong>：以 Visual BC-GMM 权重为起点，原生 SAC 塌陷至 0%，重构 RLPD-SAC 15k 步单调升至 <strong>88%</strong>（+36%，零回落）；Visual PPO 约 12.3k 步达峰值 <strong>70%</strong>、15k 步末值为 <strong>60%</strong>。
           </div>
         </div>
 

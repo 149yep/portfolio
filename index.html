@@ -900,6 +900,31 @@
             </tr>
           </tbody>
         </table>
+
+        <!-- Decision 10: Friction+Mass DR & Tactile RLPD-SAC Debugging Grid -->
+        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e2e8f0;">
+          <div style="font-size: 13px; font-weight: 800; color: #9d174d; margin-bottom: 8px;">
+            进阶压测 · 摩擦（μ∈[0.18, 1.20]）+ 质量（16g~250g）双随机化下的视触觉 RLPD-SAC 四连排雷与归因
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:3px solid #0284c7; border-radius:8px; padding:10px 12px; font-size:12.5px; color:var(--ink-secondary); line-height:1.55;">
+              <strong style="color:#0f4c81;">1. 物理层（MuJoCo 底层三坑校准）</strong><br/>
+              设 <code>Can_g0</code> <code>geom_priority=1</code> 防被指垫 <code>2.0</code> 摩擦吞掉、<code>reset()</code> 后重绑 <code>sim</code>、<code>mj_setConst</code> 前后恢复 <code>qpos/qvel</code>，实测 <code>Ft/Fn</code> 精确锁定库仑摩擦锥（<code>μ=0.15</code> 测得 <code>0.1496</code>）。
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:3px solid #4f46e5; border-radius:8px; padding:10px 12px; font-size:12.5px; color:var(--ink-secondary); line-height:1.55;">
+              <strong style="color:#3730a3;">2. 架构层（Contact Gate 消零输入偏置泄漏）</strong><br/>
+              定位未接触物体（<code>tac=0</code>）时 <code>LayerNorm(Linear(0))</code> 将微小 bias 放大至单位方差污染自由空间接近 → 增加物理接触门控 <code>I(Fn_L+Fn_R &gt; 1e-4)</code> 硬隔离自由空间。
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:3px solid #d97706; border-radius:8px; padding:10px 12px; font-size:12.5px; color:var(--ink-secondary); line-height:1.55;">
+              <strong style="color:#92400e;">3. 数据层（同源重放消除 2.5× 伪触觉）</strong><br/>
+              对比同轨迹发现无执行器力矩 <code>d.ctrl</code> 的静态 <code>sim.forward()</code> 接触力畸变 <code>2~2.5×</code>（<code>Fn_R: 1.009 vs 0.585</code>）→ 改用无渲染 <code>env.step()</code> 重放 180 条专家演示。
+            </div>
+            <div style="background:#fdf2f8; border:1px solid #fbcfe8; border-left:3px solid #db2777; border-radius:8px; padding:10px 12px; font-size:12.5px; color:var(--ink-secondary); line-height:1.55;">
+              <strong style="color:#9d174d;">4. 物理边界与域偏移归因（落地启示）</strong><br/>
+              Panda 二值夹爪满力 <code>Fn≈30~90N</code> 裕量远超罐重（纯视觉 DR 仍达 <strong>82%</strong>），且离线轻罐 vs 在线重罐存在<strong>触觉域偏移</strong>（<code>q_pi: 0.30 vs 0.42</code>）→ 触觉须用于<strong>易碎力控/精密插拔</strong>与<strong>同步多样化数采</strong>。
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
